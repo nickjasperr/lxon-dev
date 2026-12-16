@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Vectors | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #ff99ff;">Vector</h1>
+	<div class="h-wrapper" id="def"><h2 id="h-def" data-observe=""><span class="h-text"> Definition </span></h2></div><div id="div-def" data-observe="">
+	<p>
+		A doodad is the compressed form of an object.
+		It serves to organize values by <a href="/keys#single">single character keys</a>.
+		It doesn't allow for duplicate keys.
+	</p>
+	<p>
+		Doodads are most commonly used for storing vectors, coordinates, rotations,
+		or in general small objects where the keys don't require full words to be identifyable.
+	</p>
+	<p>
+		They are also used in events where all keys in an <a href="/object">object</a> or
+		<a href="/map">map</a> will definetely be of single character length.
+	</p>
+	</div><div class="h-wrapper" id="syntax"><h2 id="h-syntax" data-observe=""><span class="h-text"> Syntax </span></h2></div><div id="div-syntax" data-observe="">
+	<p>
+		To write a doodad, when requiring a value, you must use a non-existant declaration character.
+		The simplest way of doing so is using any letter, uppercase or lowercase, and
+		<a href="/escape">escaping</a> other characters that may be declaration characters.
+		You can escape them by prepending a backslash <button class="symbol" data-copy="\"><div class="symbol">\</div></button> to the character.
+	</p>
+	<p>
+		The letter (or symbol) you chose will be your first key in the doodad.
+		The key does not require a colon at the end.
+		Any key in the doodad following the first key doesn't need to be <a href="/escape">escaped</a>,
+		as the doodad was already declared and all keys are recognized as keys directly,
+		except for the obvious ones like:
+	</p>
+	<ul>
+		<li> Newline <button class="symbol" data-copy="\n"><div class="symbol">\n</div></button></li>
+		<li> Carriage Return <button class="symbol" data-copy="\r"><div class="symbol">\r</div></button></li>
+		<li> Backslash <button class="symbol" data-copy="\\"><div class="symbol">\\</div></button></li>
+		<li> Tab <button class="symbol" data-copy="\t"><div class="symbol">\t</div></button></li>
+		<li> Space <button class="symbol" data-copy="\s"><div class="symbol">\s</div></button></li>
+		<li> Empty Character <button class="symbol" data-copy="\e"><div class="symbol">\e</div></button></li>
+	</ul>
+	<p>
+		After writing a key, write the <a href="/values">value</a> properly,
+		ensuring to properly terminate it before proceeding to the next key.
+		Some values, such as <a href="/rawstring">full strings</a>
+		cannot be terminated on the same line and require a newline altogether.
+		The most reliable way of terminating a value is with a newline,
+		which is supported for all value types.
+	</p>
+	<p>
+		Here are examples of doodads written on a single line
+		(same movies listed in the <a href="/object#syntax">object's syntax example</a>):
+	</p>
+	<pre><code>{
+coordinate: x2391 y.3298 z-4234
+
+movie1: t`Jacob's Ladder` y1990 d"Adrian Lyne
+
+movie2: t`The Shining` r&amp;1980-5-23
+</code></pre>
+	</div><div class="h-wrapper" id="multiline"><h3 id="h-multiline" data-observe=""><span class="h-text"> Multiline </span></h3></div><div id="div-multiline" data-observe="">
+	<p>
+		As apparent in the example above,
+		writing a doodad on a single line sometimes makes it hard to read.
+		It is at the developper's discretion when they chose to represent doodads
+		on multiple lines or on a single line,
+		however it is wise to know to write doodads on multiple lines if necessary.
+	</p>
+	<p>
+		When writing a key/value pair on a newline,
+		simply ensure to add 1 additionnal indentation compared to the parent's indentation.
+		Indentation MUST use tab characters,
+		space characters aren't taken into consideration for indentation
+		and are instead appended at the start of the key.
+	</p>
+	<p>
+		Here are examples of doodads written with multiline taken into account:
+	</p>
+	<pre><code>a
+	t"Acid Rap
+	a "Chance The Rapper
+	r &amp;16-5-27
+
+	b t "Acid Rain
+		l &amp;T0:3:36
+
+c x0 y0
+	z0
+
+r y0
+	p0 r0
+</code></pre>
+	</div><div class="h-wrapper" id="termination"><h3 id="h-termination" data-observe=""><span class="h-text"> Termination </span></h3></div><div id="div-termination" data-observe="">
+	<p>
+		Doodads are mainly terminated when the next line doesn't have the required indentation level.
+		This is the most common way to terminate doodads.
+	</p>
+	<p>
+		Here are examples of indentation terminated objects:
+	</p>
+	<pre><code>{
+doo1: k"value
+doo2:
+	k"value
+</code></pre>
+	<p>
+		Rarely, usually only when writing a LXON data inline (all on one line),
+		the indentation termination is impossible to achieve.
+		This is because the next key or value external to the doodad isn't on a newline,
+		but on the same line following the doodad.
+	</p>
+	<p>
+		In this scenerio, you should use the doodad termination symbol,
+		a vertical bar / pipe <button class="symbol" data-copy="|"><div class="symbol">|</div></button>.
+	</p>
+	<p>
+		Here are examples of ways to terminate doodads using the termination symbol:
+	</p>
+	<pre><code>{
+doo1: i4 | doo2: i5 |
+doo3: n3 | doo4: n4
+doo5:
+	k`value` |
+</code></pre>
+	</div><div class="h-wrapper" id="empty"><h3 id="h-empty" data-observe=""><span class="h-text"> Empty Doodads </span></h3></div><div id="div-empty" data-observe="">
+	<p>
+		Doodads cannot be empty, as their declaration character is also their first key.
+		There is no purpose to supporting empty doodads,
+		as doodads parse into objects with single character keys,
+		and objects with single character keys parse into doodads.
+		Therefore, to write an empty doodad, you must write an <a href="/object#empty">empty object</a>.
+	</p>
+	</div><div class="h-wrapper" id="standards"><h2 id="h-standards" data-observe=""><span class="h-text"> Standards </span></h2></div><div id="div-standards" data-observe="">
+	<p>
+		Doodads are often used to represent complex yet standard value with with determined keys,
+		such as coordinates, rotations and vectors.
+		There are standard ways of representing these values through doodads,
+		although it is not a strict requirement nor an enforcement of a single meaning for a selection of keys.
+	</p>
+	<p>
+		Here are the standard ways of representing those complex values (the keys and their order):
+	</p>
+	<ul>
+		<li> Vectors and Coordinates:
+			<ul>
+				<li> 2D Coordinates (Vector2) <button class="symbol" data-copy="x"><div class="symbol">x</div></button><button class="symbol" data-copy="y"><div class="symbol">y</div></button></li>
+				<li> 3D Coordinates (Vector3) <button class="symbol" data-copy="x"><div class="symbol">x</div></button><button class="symbol" data-copy="y"><div class="symbol">y</div></button><button class="symbol" data-copy="z"><div class="symbol">z</div></button></li>
+				<li> 4D Coordinates (Vector4) <button class="symbol" data-copy="x"><div class="symbol">x</div></button><button class="symbol" data-copy="y"><div class="symbol">y</div></button><button class="symbol" data-copy="z"><div class="symbol">z</div></button><button class="symbol" data-copy="w"><div class="symbol">w</div></button></li>
+				<li> 4D Physics Vector (time + coordinates) <button class="symbol" data-copy="t"><div class="symbol">t</div></button><button class="symbol" data-copy="x"><div class="symbol">x</div></button><button class="symbol" data-copy="y"><div class="symbol">y</div></button><button class="symbol" data-copy="z"><div class="symbol">z</div></button></li>
+				<li> Spherical Coordinates <button class="symbol" data-copy="r"><div class="symbol">r</div></button><button class="symbol" data-copy="t"><div class="symbol">t</div></button><button class="symbol" data-copy="p"><div class="symbol">p</div></button></li>
+				<li> 2D Geospatial Location (lat / long) <button class="symbol" data-copy="l"><div class="symbol">l</div></button><button class="symbol" data-copy="g"><div class="symbol">g</div></button></li>
+				<li> 3D Geospatial Location (lat / long / alt) <button class="symbol" data-copy="l"><div class="symbol">l</div></button><button class="symbol" data-copy="g"><div class="symbol">g</div></button><button class="symbol" data-copy="a"><div class="symbol">a</div></button></li>
+				<li> 2D Texture Coordinates <button class="symbol" data-copy="u"><div class="symbol">u</div></button><button class="symbol" data-copy="v"><div class="symbol">v</div></button></li>
+				<li> 3D Texture Coordinates <button class="symbol" data-copy="u"><div class="symbol">u</div></button><button class="symbol" data-copy="v"><div class="symbol">v</div></button><button class="symbol" data-copy="w"><div class="symbol">w</div></button></li>
+			</ul>
+		</li>
+		<li> Rotations:
+			<ul>
+				<li> Euler Rotation <button class="symbol" data-copy="y"><div class="symbol">y</div></button><button class="symbol" data-copy="p"><div class="symbol">p</div></button><button class="symbol" data-copy="r"><div class="symbol">r</div></button></li>
+				<li>
+					Quaternion Rotation
+					<button class="symbol" data-copy="w"><div class="symbol">w</div></button><button class="symbol" data-copy="x"><div class="symbol">x</div></button><button class="symbol" data-copy="y"><div class="symbol">y</div></button><button class="symbol" data-copy="z"><div class="symbol">z</div></button>
+					<span class="a">*Distinguished from 4D Coordinates</span>
+				</li>
+				<li> Axis-Angle Rotation <button class="symbol" data-copy="x"><div class="symbol">x</div></button><button class="symbol" data-copy="y"><div class="symbol">y</div></button><button class="symbol" data-copy="z"><div class="symbol">z</div></button><button class="symbol" data-copy="a"><div class="symbol">a</div></button></li>
+			</ul>
+		</li>
+		<li> Dimensions:
+			<ul>
+				<li> 2D Scale (width / height) <button class="symbol" data-copy="w"><div class="symbol">w</div></button><button class="symbol" data-copy="h"><div class="symbol">h</div></button></li>
+				<li> 3D Scale (width / height / depth) <button class="symbol" data-copy="w"><div class="symbol">w</div></button><button class="symbol" data-copy="h"><div class="symbol">h</div></button><button class="symbol" data-copy="d"><div class="symbol">d</div></button></li>
+			</ul>
+		</li>
+	</ul>
+	</div><div class="h-wrapper" id="usage"><h2 id="h-usage" data-observe=""><span class="h-text"> Usage </span></h2></div>
+	<p>
+		Feel free to temporarily skip all syntax documentation above and
+		look through these examples if you're more of a pattern recognition/visual learner.
+		However, it is very wise to be aware of the rules to avoid doing something
+		that seems like it would work but doesn't.
+	</p>
+	<p>
+		With that being said, here are additionnal doodad usage examples, for reference
+		(it's almost the same data as used for the <a href="/object#usage">object's usage example</a>):
+	</p>
+	<pre><code>g
+	n "Arrel SG
+	p "RLSG
+	s &amp;21-8-17
+	v p 1
+	d{
+		coding: "Nick Jasper
+		models: "Carlos Humberto
+		other: "Coutu
+	l
+		id: 23412
+		name: "C#
+
+n d d k "value
+mddk"value
+
+c x0 y0 z0
+dx0y0z0
+</code></pre>
+
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/containers" style="color: #ffff99;">Containers</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #ff99ff;">Vect</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1 selected" href="/containers">Containers</a><a class="nav2" href="/root">Root</a><a class="nav2" href="/object">Object</a><a class="nav2" href="/array">Array</a><a class="nav2" href="/map">Map</a><a class="nav2" href="/set">Set</a><a class="nav2 selected open" href="/vector">Vector</a><a class="nav-sub depth2" id="sub-nav-def" href="/vector#def">Definition</a><a class="nav-sub depth2" id="sub-nav-syntax" href="/vector#syntax">Syntax</a><a class="nav-sub depth2" id="sub-nav-multiline" href="/vector#multiline">Multiline</a><a class="nav-sub depth2" id="sub-nav-termination" href="/vector#termination">Termination</a><a class="nav-sub depth2" id="sub-nav-empty" href="/vector#empty">Empty Doodads</a><a class="nav-sub depth2" id="sub-nav-standards" href="/vector#standards">Standards</a><a class="nav-sub depth2" id="sub-nav-usage" href="/vector#usage">Usage</a><a class="nav1" href="/keys">Keys</a><a class="nav1" href="/values">Values</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Containers","Vector"]);</script>
+
+
+</body></html>

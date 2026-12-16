@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="outline"> Outline </h1>
+	<p>
+		Keys are labels attached to chunks of data (values) that allow for identifying, organizing and recuperating
+		them.
+	</p>
+	<p>
+		They're used by !! containers.objects ! objects !, !! containers.maps ! maps !
+		and !! containers.vec ! vectors !, all of which using different key types (see below).
+		!! keys.single ! Vector keys ! are the only keys that do not require a colon following the key.
+	</p>
+	<h1 id="regular"> Regular Keys </h1>
+	<p>
+		Regular keys are used by !! containers.objects ! objects !.
+		They can only be text with a specific format and syntax.
+		Many characters aren't allowed, such as starting whitespace and colons.
+		!! other.escape ! Escape characters ! (\n, \:, etc.) also aren't supported.
+		You can create an empty key by simply typing a colon directly.
+	</p>
+	<h2 id="regular-usage"> Usage </h2>
+	<p>
+		To use a regular key, simply create a !! containers.object ! object ! and write your key as is.
+		Terminate the key using a colon. Here's some example usage as reference:
+	</p>
+	<pre><code>{
+key1: "string
+
+key2:{
+	a: 10
+	b: 20
+
+key3:
+	3key: "value
+
+: "value's key is empty
+</code></pre>
+
+	<h1 id="typed"> Typed Keys </h1>
+	<p>
+		Typed keys are used by !! containers.maps ! maps ! and support keys of text and non-text types.
+		Also, string keys are superior to regular text keys since they support escape characters,
+		allowing starting whitespace and colons.
+		All typed keys of a map must be of the same type, hence typed keys are homogeniously typed.
+	</p>
+	<p>
+		Here is a cheat sheet list of all typed key types and their respective declaration characters:
+	</p>
+	<ul>
+		<li> !! key.str ! String ! <dfn></dfn></li>
+		<li> !! key.bool ! Boolean ! <dfn>*</dfn></li>
+		<li> !! key.num ! Number ! <dfn>%</dfn></li>
+		<li> !! key.date ! Date ! <dfn>&</dfn></li>
+		<li>
+			!! key.col ! Color !
+			<ul>
+				<li> SRGB Color <dfn>#</dfn></li>
+				<li> Linear SRGB Color <dfn>=</dfn></li>
+				<li> Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+				<li> Linear Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+			</ul>
+		</li>
+	</ul>
+	<h2 id="typed-usage"> Usage </h2>
+	<p>
+		To use a typed key, simply create a !! containers.map ! map !
+		and declare the key type using a respective declaration character (see above).
+		Terminate the key using a colon.
+	</p>
+	<p>
+		For dates, it is reccomended to use double colons following the key.
+		This is because dates themselves use colons to seperate the time components,
+		and those colons take priority when parsing.
+		Double colons also help with readability for date keys.
+	</p>
+	<p>
+		Here's some example usage of various values as inspiration:
+	</p>
+	<pre><code>{
+// Value is equal to key
+string:*{
+	string: "string
+	back`tick`: "back`tick`
+	newline\n1: `newline\n1`
+	newline\n2: `
+		`newline
+		`2
+	colon\:: "colon:
+
+boolean:*{*
+	$: "true
+	!: "false 
+
+number:*{%
+	3.2: "value
+	-.4: "value
+	10%: "value
+	+%: "value
+
+date:*{&
+	2026-07: "value
+	2026-07-01T12:30:: "value
+
+srgb:*{#
+	0000ff: "blue
+
+</code></pre>
+	<h1 id="single"> Single Character Keys </h1>
+	<p>
+		Single character keys are used by !! cont.vec ! vectors !.
+		They are single characters and do not require a colon as termination.
+		!! other.escape ! Escape characters ! (\n, \:, etc.) are supported.
+		You can type an empty key by typing the empty character's escape sequence <dfn>\e</dfn>.
+	</p>
+	<p>
+		Characters containing escape sequences should be avoided though,
+		as they can create ugly and confusing formatting.
+		It should only be done for data that likely won't be read or editable by others.
+	</p>
+	<h2 id="single-usage"> Usage </h2>
+	<p>
+		To use a single character key, simply create a !! cont.vec ! vector !
+		by using any character that isn't a declaration character when prompted for a value.
+		This character will be your first key. It is standardized to use lowercase letters.
+		Here's some example usage as reference:
+	</p>
+	<pre><code>{
+coordinates: x5.39 y-.12 z102.43
+
+more coords: x291
+	y1920 z5839
+
+rotation: y0 p0 r0
+
+empty key vect: \0 "value
+</code></pre>
+</body>
+
+</html>

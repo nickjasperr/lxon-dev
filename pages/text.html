@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="survey"> Survey </h1>
+	<p>
+		In LXON, "text" is a way to group all string-like types into one.
+		Text values encapsulate three distinct yet similar values types:
+	</p>
+	<ul>
+		<li>!! val.text.raw ! Raw String ! <dfn>"</dfn></li>
+		<li>!! val.text.str ! String ! <dfn>` or ^</dfn></li>
+		<li>!! val.text.char ! Character ! <dfn>'</dfn></li>
+	</ul>
+	<p>
+		Text values are values that get turned into string by default,
+		unless the language or environment supports a dinstinct single-character string value type (char).
+	</p>
+	<p>
+		When serializing the data, the string automatically choses the correct text type
+		based on whether it's the last value on the line, and,
+		in the case of a language that doesn't support char,
+		if the length of the string is of 1.
+	</p>
+	<h1 id="usage"> Usage </h1>
+	<p>
+		Here's some example usage of text values as reference:
+	</p>
+	<pre><code>{
+name: "Scott
+last: `Cawthon`
+char: 'S
+ch#2: '4
+
+multiline: `
+	`line 1
+	`line 2
+	`line 3
+	`line 4
+
+array:[ "Full string 1
+	"Full string 2
+	`string1` `string2`
+	`string3` `string4
+	`string3^string4`
+</code></pre>
+
+</body>
+
+</html>

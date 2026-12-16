@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="why"> Justification </h1>
+	<p>
+		Well structured data should always be readable without comments, same rule as with code.
+		However, it's understandable the neee to comment on data when, for example,
+		sharing it for debugging, writing config files,
+		or simply reminding future you and others what something means or what it's supposed to look like.
+	</p>
+	<p>
+		In short, comments are something to avoid using, but are supported for the rare occurences you may want
+		them.
+	</p>
+	<h1 id="syntax"> Syntax </h1>
+	<p>
+		A comment is very straightforward to write. Simply begin a new line with two slashes
+		<dfn>//</dfn>. The rest of the line in full will be skipped by the parser.
+	</p>
+	<h2 id="important"> Important </h2>
+	<p>
+		You cannot write inline comments, that means comments on the same line with data.
+		Writing inline comments would go against the standard and will likely break on many parsers,
+		including the officially released ones.
+	</p>
+	<h1 id="usage"> Usage </h1>
+	<p>
+		Here's some example usage of comments as reference (read comments):
+	</p>
+	<pre><code>{
+// Below is a key and value
+key1: "value1
+
+// Below is a comment
+// key2: "value2
+
+// Correct
+ // Incorrect
+	// Incorrect
+
+key4: "str  // still the value
+key5: `str` // this is a key: "value6
+
+// The key for value6 would be: "// this is a key"
+
+key7:
+	key8: "string value
+	// This isn't a proper comment
+// This is a proper comment
+</code></pre>
+	<p>
+		Keep in mind, the code above wouldn't be proper LXON.
+		Incorrect comments almost always corrupt the rest of the data.
+		Another reason to avoid using comments.
+	</p>
+</body>
+
+</html>

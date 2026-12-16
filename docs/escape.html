@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Escape Sequences | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #ff99ff;">Escape Sequences</h1>
+	<div class="h-wrapper" id="why"><h2 id="h-why" data-observe=""><span class="h-text"> Justification </span></h2></div><div id="div-why" data-observe="">
+	<p>
+		In many cases, data can't be represented as is because the parser is expecting a certain character.
+		This is the reality in a lot of examples in programming.
+	</p>
+	<p>
+		To combat this, escape sequences were invented.
+		This problem is also faced in LXON, and the solution is the same implementation as everywhere.
+	</p>
+	<p>
+		Escape sequences are used when you want to include a character that would otherwise be impossible to
+		include,
+		whether it be as a typed key or as a value. For example, if you want to write a string with a newline,
+		you would get this:
+	</p>
+	<pre><code>{
+text: "Hello
+World
+</code></pre>
+	<p>
+		However, this would simple parse into the following object (read <a href="/comments">comment</a>):
+	</p>
+	<pre><code>{
+text: "Hello
+World: _
+//This ^ symbol means undefined
+</code></pre>
+	<p>
+		In order to parse "Hello" and "World", seperated by a newline, you would need to use the escape
+		character <button class="symbol" data-copy="\n"><div class="symbol">\n</div></button>.
+	</p>
+	<pre><code>{
+text: "Hello\nWorld
+</code></pre>
+	<p>
+		This is incredibly useful in countless instances. Scroll to the bottom of the page to see all
+		<a href="/escape#usage">examples</a>, including less obvious ones.
+	</p>
+	</div><div class="h-wrapper" id="syntax"><h2 id="h-syntax" data-observe=""><span class="h-text"> Syntax </span></h2></div><div id="div-syntax" data-observe="">
+	<p>
+		To escape a character, prepend it with <button class="symbol" data-copy="\"><div class="symbol">\</div></button>.
+		The parser will ignore the backslash and read only the character following it.
+		If it's a code character, it will replace the pair with the represented character (\n -&gt; newline, \s -&gt;
+		space, etc.),
+		otherwise it will read the second character litterally (\b -&gt; b).
+	</p>
+	</div><div class="h-wrapper" id="characters"><h2 id="h-characters" data-observe=""><span class="h-text"> Supported Characters </span></h2></div><div id="div-characters" data-observe="">
+	<div class="h-wrapper"><h3 id="codes"><span class="h-text"> Codes Sequences </span></h3></div>
+	<p>
+		LXON offers support for many of the conventional escape characters, as well as a select assembly of custom
+		ones.
+		Here's all supported escape sequence codes:
+	</p>
+	<ul>
+		<li> Newline <button class="symbol" data-copy="\n"><div class="symbol">\n</div></button></li>
+		<li> Carriage Return <button class="symbol" data-copy="\r"><div class="symbol">\r</div></button></li>
+		<li> Tabulator (Tab) <button class="symbol" data-copy="\t"><div class="symbol">\t</div></button></li>
+		<li> Space <button class="symbol" data-copy="\s"><div class="symbol">\s</div></button></li>
+		<li>
+			Empty Character <button class="symbol" data-copy="\e"><div class="symbol">\e</div></button>
+			<span class="a">
+				*Only for <a href="/keys#single">single char keys</a> and <a href="/char">string char values</a>
+			</span>
+		</li>
+	</ul>
+	<div class="h-wrapper"><h3 id="force"><span class="h-text"> Force Codes </span></h3></div>
+	<p>
+		If an escape sequence isn't a valid code, it will parse it into the character after the backslash
+		<button class="symbol" data-copy="\"><div class="symbol">\</div></button>,
+		completely ignoring the backslash as is.
+		By consequence, many commonly used escape characters aren't explicit implementations and merely an intended
+		consequence.
+		Here's all of the commonly used, and arguably the only other truly useful escape sequences:
+	</p>
+	<ul>
+		<li> Backslash <button class="symbol" data-copy="\\"><div class="symbol">\\</div></button></li>
+		<li> Colon <button class="symbol" data-copy="\:"><div class="symbol">\:</div></button> (map key terminator symbol)</li>
+		<li> Backtick <button class="symbol" data-copy="\`"><div class="symbol">\`</div></button> (terminator symbol)</li>
+		<li> Caret <button class="symbol" data-copy="\^"><div class="symbol">\^</div></button> (terminator and <a href="/string">string</a> declaration)</li>
+	</ul>
+	</div><div class="h-wrapper" id="environments"><h2 id="h-environments" data-observe=""><span class="h-text"> Supported Environments </span></h2></div><div id="div-environments" data-observe="">
+	<p>
+		Before escaping a character, first ensure escaped characters are even supported in the current environment.
+		For example, <a href="/keys#regular">regular keys</a> used in <a href="/object">objects</a>
+		do not support escape characters at all. In the event where you wish to include unsupported characters
+		(such as newline, colon, etc.) in the key<span class="a">(*see syntax rules)</span>,
+		you must use <a href="/map">maps</a> with string keys instead.
+	</p>
+	<p>
+		Here below is a full list of supported environments for escape sequences:
+	</p>
+	<ul>
+		<li><a href="/string#inline">String Values</a> <span class="a">*Inline only</span></li>
+		<li><a href="/char">Char Values</a></li>
+		<li><a href="/keys/string">String Keys</a></li>
+		<li> <a href="/vector#syntax">Vector Keys</a> </li>
+	</ul>
+	</div><div class="h-wrapper" id="usage"><h2 id="h-usage" data-observe=""><span class="h-text"> Usage </span></h2></div>
+	<p>
+		Here's some example usage of escape sequences as reference (read all comments, keys and values):
+	</p>
+	<pre><code>{
+newline: '\n
+multiline: "Hello\nWorld
+
+backtick inside: `\``
+
+map:*{"
+	1 colon \: inside: "val
+	2 spaces at end  : "val
+	\s-space at start: "val
+
+array:[
+	`caret(\^)caret^dot(.)dot
+// See ^ string chaining ^
+</code></pre>
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/features" style="color: #ffff99;">Feat</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #ff99ff;">Escape</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1" href="/containers">Containers</a><a class="nav1" href="/keys">Keys</a><a class="nav1" href="/values">Values</a><a class="nav1 selected" href="/features">Features</a><a class="nav2" href="/comments">Comments</a><a class="nav2 selected open" href="/escape">Escape Sequences</a><a class="nav-sub depth2" id="sub-nav-why" href="/escape#why">Justification</a><a class="nav-sub depth2" id="sub-nav-syntax" href="/escape#syntax">Syntax</a><a class="nav-sub depth2" id="sub-nav-characters" href="/escape#characters">Supported Characters</a><a class="nav-sub depth2" id="sub-nav-environments" href="/escape#environments">Supported Environments</a><a class="nav-sub depth2" id="sub-nav-usage" href="/escape#usage">Usage</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Features","Escape"]);</script>
+
+
+</body></html>

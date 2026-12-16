@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Float. Point Colors | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #ffff99;">Float. Point Color</h1>
+
+	<div class="h-wrapper" id="def"><h2 id="h-def" data-observe=""><span class="h-text"> Definition </span></h2></div><div id="div-def" data-observe="">
+	<p>
+		A color value with floating point precision allows for storing color with infinite precision.
+		It also permits channel ceiling unlock, allowing for a channel's value to go over 100%.
+		Unlike the other color spaces,
+		the data is stored in litteral numerical form instead of hexadecimal characters.
+	</p>
+	<p>
+		This group supports only profiled colors.
+		In the rare event where you want to use sRGB color in infinite precision,
+		use the alternative sRGB code <button class="symbol" data-copy="#"><div class="symbol">#</div></button>.
+	</p>
+	<ul>
+		<li>Profiled Color (Regular) <button class="symbol" data-copy="/"><div class="symbol">/</div><div class="symbol-text">with</div><div class="symbol">'</div></button></li>
+		<li>Profiled Color (Linear) <button class="symbol" data-copy="/"><div class="symbol">/</div><div class="symbol-text">with</div><div class="symbol">^</div></button></li>
+	</ul>
+	</div><div class="h-wrapper" id="syntax"><h2 id="h-syntax" data-observe=""><span class="h-text"> Syntax </span></h2></div><div id="div-syntax" data-observe="">
+	<p>
+		Following the type declaration (see above),
+		the parser reads the channels identically to how it would read the elements of an
+		<a href="/array">array</a>.
+		Simply write each channel as a <a href="/number">number</a> item of the array,
+		using undefined (underscores <button class="symbol" data-copy="_"><div class="symbol">_</div></button>) to signal skipped channels.
+	</p>
+	<p>
+		Terminate the value the exact same way you would terminate an array,
+		using <button class="symbol" data-copy="]"><div class="symbol">]</div></button> if wishing to terminate inline.
+	</p>
+	<p>
+		See <a href="/array#syntax">array syntax</a>
+		to understand how to write proper infinite precision color values.
+	</p>
+	</div><div class="h-wrapper" id="why"><h3 id="h-why" data-observe=""><span class="h-text"> Justification </span></h3></div><div id="div-why" data-observe="">
+	<p>
+		There are 3 reasons infinite color values reuse array syntax:
+	</p>
+	<ol>
+		<li>Simpler parsers with less conditions, more reused code.</li>
+		<li>Transferrable syntax knowledge (easier to learn, remember and predict).</li>
+		<li>
+			Storing color in float implies a general lack of interest for compact storage,
+			which allows a gain in ease of implementation and usage.
+		</li>
+	</ol>
+	</div><div class="h-wrapper" id="skip"><h3 id="h-skip" data-observe=""><span class="h-text"> Channel Skipping </span></h3></div>
+	<p>
+		If a channel's corresponding item is missing
+		(whether it be that the color terminated or a non-numeric value, excluding undefined, is used)
+		the parsing of the color ceases and the current color returns,
+		setting the remaining channels to their default values (red: 0%, green: 0%, blue: 0%, alpha: 100%).
+	</p>
+	<p>
+		Also, if a certain channel's corresponding item is a undefined value
+		(underscode <button class="symbol" data-copy="_"><div class="symbol">_</div></button>), the parsing of that channel gets skipped,
+		setting the channel's value to it's default value (see above).
+	</p>
+	<p>
+		As consequence, if a color happens to have an empty color channel, writing of that data can be skipped.
+		This can be very useful to save characters, especially for skipping the alpha channel which is usually 100%
+		opaque either way.
+	</p>
+	<p>
+		Channel skipping examples (the keys are named after the colors):
+	</p>
+	<pre><code>{
+black: /#'
+red: /s#' 1
+orange: /0^ 1 .45
+yellow: /vg'1 1
+green: /aw' _ 1
+</code></pre>
+
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/values" style="color: #ffff99;">Values</a><a class="title-mini-slash">/</a><a class="title-mini" href="/color" style="color: #ff99ff;">Color</a><a class="title-mini-slash">/</a><a class="title-mini" href="/color/precisions" style="color: #99ffff;">Precisions</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #ffff99;">Float</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1" href="/containers">Containers</a><a class="nav1" href="/keys">Keys</a><a class="nav1 selected" href="/values">Values</a><a class="nav2" href="/text">Text</a><a class="nav2" href="/bool">Boolean</a><a class="nav2" href="/number">Number</a><a class="nav2" href="/date">Date</a><a class="nav2" href="/monetary">Monetary</a><a class="nav2 selected" href="/color">Color</a><a class="nav3" href="/color/spaces">Spaces</a><a class="nav3 selected" href="/color/precisions">Precisions</a><a class="nav4" href="/color/8bit">8 Bit</a><a class="nav4" href="/color/10bit">10 Bit</a><a class="nav4" href="/color/12bit">12 Bit</a><a class="nav4" href="/color/16bit">16 Bit</a><a class="nav4 selected open" href="/color/float">Infinite (Float)</a><a class="nav-sub depth4" id="sub-nav-def" href="/color/float#def">Definition</a><a class="nav-sub depth4" id="sub-nav-syntax" href="/color/float#syntax">Syntax</a><a class="nav-sub depth4" id="sub-nav-why" href="/color/float#why">Justification</a><a class="nav-sub depth4" id="sub-nav-skip" href="/color/float#skip">Channel Skipping</a><a class="nav2" href="/binary">Binary</a><a class="nav2" href="/special">Special</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Values","Color","Precisions","Float"]);</script>
+
+
+</body></html>

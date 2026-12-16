@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="def"> Definition </h1>
+	<p>
+		A string value is the most versatile and useful way of representing a string in LXON.
+		It allows for storing any string imaginable, usually following
+		!! val.text.str.inline ! inline syntax !, however with the option of
+		!! val.text.str.mult ! multiline syntax !.
+	</p>
+	<h1 id="inline"> Inline Syntax </h1>
+	<p>
+		An inline string requires a backtick <dfn>`</dfn> at the start, as type declaration.
+		Everything until the terminator symbol or until the end of the line will be
+		read as the string, accepting !! other.escape ! escape sequences ! and trimming no whitespace.
+	</p>
+	<h2 id="escape"> Escaping </h2>
+	<p>
+		Inline strings require !! other.escape ! escape sequences ! for the following characters:
+	</p>
+	<ul>
+		<li>Newline <dfn>\n</dfn></li>
+		<li>Carriage Return <dfn>\r</dfn></li>
+		<li>Backslash <dfn>\\</dfn></li>
+		<li>Backtick <dfn>\`</dfn></li>
+	</ul>
+	<h2 id="whitespace"> Whitespace </h2>
+	<p>
+		Although tab representation is supported, it is reccomended to replace them with <dfn>\t</dfn>.
+		This allows for better visualization as well as a shortening of the visual length of the string.
+		This does however come at the cost of an extra byte stored per tab,
+		so this decision comes down to the developper.
+	</p>
+	<p>
+		Strings trim all trailing whitespace if terminated by the end of the line.
+		Counter this by either using the terminator symbol (backtick), or replacing the last whitespace with
+		its escape code (<dfn>\s</dfn> for space and <dfn>\t</dfn> for tab).
+	</p>
+	<h1 id="multiline"> Multiline Syntax </h1>
+	<p>
+		To declare a multiline string, after the string declaration symbol (backtick <dfn>`</dfn>),
+		immediately end the line. This will declare the string as potentially being a multiline string.
+	</p>
+	<p>
+		Every line of the string's value must have 1 additionnal tab indentation compared to parent's indentation,
+		followed by a backtick <dfn>`</dfn>. The entire rest of the line will be read verbatim as the string,
+		ignoring all !! other.escape ! escape sequences ! and trimming no whitespace.
+	</p>
+	<h2 id="termination"> Termination </h2>
+	<p>
+		The multiline string is terminated by either breaking this indentation rule
+		or ommiting the required backtick <dfn>`</dfn> on a line.
+		When only forgetting the backtick and having properly used indentation,
+		most parsers will likely throw an error, however many could silently fail.
+	</p>
+	<h1 id="usage"> Usage </h1>
+	<p>
+		Here's some example usage of string values as reference:
+	</p>
+	<pre><code>{
+key: `string`
+ehh: `string
+
+multiline: `
+	`The choir sings, all maintain the same tempo.
+	`The tempo rises, thundering into a roaring crescendo.
+	`The thunder claps, the cymbals crash, the choir breathes.
+	`The choir inhales and exhales at the rhythm of the orchestrator.
+	`- God Waits for No Man (2026)
+	`
+
+array:[ `str1` `str2`
+	`str3
+	`str4``str5`
+	`str6``
+		`This is the string contents of the 7th item of the
+		`parent array. Each line is part of the same string.
+	`str8` `str9
+</code></pre>
+
+</body>
+
+</html>

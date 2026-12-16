@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="subjects"> Subjects </h1>
+	<h2 id="comments"> !! other.comments ! Comments ! </h2>
+	<p>
+		One thing you'll see a bit in this documentation is comments inside code blocks.
+		You should always read these comments as they sometimes distinguish what's valid syntax
+		and what isn't.
+	</p>
+	<p>
+		Comments are officially supported, but should rarely be used, and especially not in published projects.
+		They can be thought of as a novelty item.
+	</p>
+	<p>
+		To write a comment, write <dfn>//</dfn> at the start of a new line.
+		The parser will then skip that entire line.
+	</p>
+	<h2 id="skip"> Line Skips </h2>
+	<p>
+		Not only are commented lines skipped, but empty lines are also skipped.
+		This might seem like a nothing burger, but in a heavy indentation-relying format like LXON,
+		this is a huge quality of life feature.
+	</p>
+	<p>
+		You can confidently insert empty lines anywhere for cleaner formatting
+		and it will have no effect on the parsed data,
+		even if the line is full of random whitespace.
+	</p>
+	<h2 id="escape"> !! other.escape ! Escape Sequences ! </h2>
+	<p>
+		An escape sequence is a way to represent a character in an environment where,
+		in order to follow the syntax rules, the character itself cannot be used.
+	</p>
+	<p>
+		To escape a character, prepend it with <dfn>\</dfn>.
+		The parser will ignore the backslash and read only the character following it.
+		If it's a code character, it will replace the pair with the represented character
+		(\n -> newline, \s -> space, etc.), otherwise it will read the second character litterally
+		(\" -> ").
+	</p>
+</body>
+
+</html>

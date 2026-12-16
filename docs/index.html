@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>LXON Documentation</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #ffff99;">Documentation</h1>
+	<div class="h-wrapper" id="intro"><h2 id="h-intro" data-observe=""><span class="h-text"> Introduction </span></h2></div><div id="div-intro" data-observe="">
+	<p>
+		LXON™ is a serialization format used to store data into readable, non verbose text.
+		That text can then be parsed, extracting the data back into computer workable objects.
+	</p>
+	<p>
+		Its primary use cases are:
+	</p>
+	<ul>
+		<li>
+			Storing data on files locally in order to load them (such as game saves, settings, config files, etc.)
+		</li>
+		<li>
+			Uploading data to a local HTTP server to allow for data exchange
+			or general communication between two apps.
+		</li>
+		<li>
+			Creating request and response packets for modern Web APIs where the size,
+			feature and type benefits far outweigh the need for a globally, easily accessible data language.
+			This is very rare.
+		</li>
+	</ul>
+	</div><div class="h-wrapper" id="pros-cons"><h3 id="h-pros-cons" data-observe=""><span class="h-text"> Pros &amp; Cons </span></h3></div><div id="div-pros-cons" data-observe="">
+	<div class="h-wrapper"><h4 id="pros"><span class="h-text"> Pros </span></h4></div>
+	<ol>
+		<li>
+			Support for a lot of different container and value types,
+			allowing for better data representation.
+		</li>
+		<li>
+			Requiring little syntax, resulting in smaller, less verbose files.
+		</li>
+		<li>
+			Requiring little syntax, making it faster and more enjoyable to write.
+		</li>
+		<li>
+			Heavily based on JSON, where someone who understands the JSON fundamentals
+			could easily pick up the basics of the format within a short explanation.
+		</li>
+		<li>
+			Very intuitive syntax rules, having been refined by me personally (Nick Jasper)
+			for countless months.
+		</li>
+		<li>
+			The basics of the format are what's used 90% of the time,
+			the more advanced stuff (colors, maps, etc.) are only used in specific scenerios
+			and can be ignored in most cases.
+		</li>
+		<li>
+			A LXON file can be very spaced out and readable,
+			or a single, ultra-compressed line of data, or anywhere in between.
+		</li>
+	</ol>
+	<div class="h-wrapper"><h4 id="cons"><span class="h-text"> Cons </span></h4></div>
+	<ol>
+		<li>
+			More syntax rules, upping the barrier to entry if wishing to learn and remember
+			the entire format or to read/edit complex LXON files.
+		</li>
+		<li>
+			Less of an industry standard than the more limited alternatives like JSON, YAML and (god forbid) XML.
+		</li>
+		<li>
+			The whole entire documentation is written by me, a human, with no usage of AI.
+			This means it could be harder to read at and understand, but at least there's personality in it.
+		</li>
+	</ol>
+	</div><div class="h-wrapper" id="analogy"><h3 id="h-analogy" data-observe=""><span class="h-text"> Analogy </span></h3></div><div id="div-analogy" data-observe="">
+	<p>
+		The <a href="/root">root object</a> is a store.
+	</p>
+	<p>
+		Inside the store, we can add items that clients can purchase or browse.
+		Those items are <a href="/values">values</a>.
+	</p>
+	<p>
+		We organize those items using boxes, shelves, rooms, or within the root itself.
+		Things that can hold groups of items together, those are <a href="/containers">containers</a>.
+		We can even put containers inside of other containers, known as nesting (nested containers).
+	</p>
+	<p>
+		In order to find the items or containers inside the parent container, we assign them labels.
+		The labels are the <a href="/keys">keys</a>, used by
+		<a href="/object">objects</a>, <a href="/map">maps</a> and <a href="/vector">vecs</a>.
+		<a href="/array">Arrays</a> and <a href="/set">sets</a>
+		use invisible and automatically assigned labels known as indexes.
+	</p>
+	<div class="h-wrapper"><h2 id="supported"><span class="h-text"> Supported Types &amp; Features </span></h2></div>
+	<p>
+		LXON™ supports 4 container types, 8 key types, 12 value types (excluding containers),
+		and 2 main features, along with infinite color and currency types.
+		Any and all data can be represented through LXON,
+		and is made easy and unambiguous through the supported types.
+	</p>
+	</div><div class="h-wrapper" id="containers"><h4 id="h-containers" data-observe=""><span class="h-text"> Containers </span></h4></div><div id="div-containers" data-observe="">
+	<ul>
+		<li><a href="/object">Object</a> <button class="symbol" data-copy="{"><div class="symbol">{</div><div class="symbol-text">with</div><div class="symbol">}</div></button></li>
+		<li><a href="/array">Array</a> <button class="symbol" data-copy="["><div class="symbol">[</div><div class="symbol-text">with</div><div class="symbol">]</div></button></li>
+		<li><a href="/map">Map</a> <button class="symbol" data-copy="*{"><div class="symbol">*{</div><div class="symbol-text">with</div><div class="symbol">}</div></button></li>
+		<li><a href="/set">Set</a> <button class="symbol" data-copy="*["><div class="symbol">*[</div><div class="symbol-text">with</div><div class="symbol">]</div></button></li>
+		<li><a href="/vector">Vector</a> <button class="symbol"><div class="symbol-text">self-def.</div></button></li>
+	</ul>
+	</div><div class="h-wrapper" id="keys"><h4 id="h-keys" data-observe=""><span class="h-text"> Keys </span></h4></div><div id="div-keys" data-observe="">
+	<ul>
+		<li><a href="/keys/string">String</a> <button class="symbol" data-copy="&quot;"><div class="symbol">"</div></button></li>
+		<li><a href="/keys#single">Char</a> <button class="symbol" data-copy="'"><div class="symbol">'</div></button></li>
+		<li><a href="/keys/bool">Boolean</a> <button class="symbol" data-copy="&amp;"><div class="symbol">&amp;</div></button></li>
+		<li><a href="/keys/number">Number</a> <button class="symbol" data-copy="."><div class="symbol">.</div></button></li>
+		<li><a href="/keys/date">Date</a> <button class="symbol" data-copy="^"><div class="symbol">^</div></button></li>
+		<li><a href="/keys/monetary">Monetary</a> <button class="symbol" data-copy="¤"><div class="symbol">¤<span class="symbol-text">,</span></div><div class="symbol">$<span class="symbol-text">,</span></div><div class="symbol">€<span class="symbol-text">,</span></div><div class="symbol-text">or others</div></button> <span class="a"><a href="/monetary#declaration">View supported symbols</a></span>
+		</li>
+		<li><a href="/keys/color">Color</a>
+			<ul>
+				<li> SRGB Color <button class="symbol" data-copy="#"><div class="symbol">#</div></button></li>
+				<li> Linear SRGB Color <button class="symbol" data-copy="="><div class="symbol">=</div></button></li>
+				<li> Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
+				<li> Linear Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
+			</ul>
+		</li>
+	</ul>
+	</div><div class="h-wrapper" id="values"><h4 id="h-values" data-observe=""><span class="h-text"> Values </span></h4></div><div id="div-values" data-observe="">
+	<ul>
+		<li><a href="/rawstring">Full String</a> <button class="symbol" data-copy="&quot;"><div class="symbol">"</div></button></li>
+		<li><a href="/string">String</a> <button class="symbol" data-copy="`"><div class="symbol">`</div></button></li>
+		<li><a href="/char">Char</a> <button class="symbol" data-copy="'"><div class="symbol">'</div></button></li>
+		<li><a href="/bool">Boolean</a> <button class="symbol" data-copy="&amp;"><div class="symbol">&amp;</div><div class="symbol-text">or</div><div class="symbol">!</div></button></li>
+		<li><a href="/number">Number</a> <button class="symbol"><div class="symbol-text">self-def.</div></button>
+			<ul>
+				<li>NaN <button class="symbol" data-copy="-"><div class="symbol">-</div></button></li>
+				<li>+Infinity <button class="symbol" data-copy="%"><div class="symbol">%</div><div class="symbol-text">or</div><div class="symbol">+%</div></button></li>
+				<li>-Infinity<button class="symbol" data-copy="-%"><div class="symbol">-%</div></button></li>
+			</ul>
+		</li>
+		<li><a href="/date">Date</a> <button class="symbol" data-copy="^"><div class="symbol">^</div></button></li>
+		<li><a href="/monetary">Monetary</a> <button class="symbol" data-copy="¤"><div class="symbol">¤<span class="symbol-text">,</span></div><div class="symbol">$<span class="symbol-text">,</span></div><div class="symbol">€<span class="symbol-text">,</span></div><div class="symbol-text">or others</div></button> <span class="a"><a href="/monetary#declaration">View supported symbols</a></span>
+		</li>
+		<li><a href="/color">Color</a>
+			<ul>
+				<li> SRGB Color <button class="symbol" data-copy="#"><div class="symbol">#</div></button></li>
+				<li> Linear SRGB Color <button class="symbol" data-copy="="><div class="symbol">=</div></button></li>
+				<li> Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
+				<li> Linear Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
+			</ul>
+		</li>
+		<li><a href="/binary">Binary</a> <button class="symbol" data-copy="?"><div class="symbol">?</div></button></li>
+		<li><a href="/special">Special</a>
+			<ul>
+				<li>Null <button class="symbol" data-copy="~"><div class="symbol">~</div></button></li>
+				<li>Undefined <button class="symbol" data-copy="_"><div class="symbol">_</div></button></li>
+			</ul>
+		</li>
+	</ul>
+	</div><div class="h-wrapper" id="features"><h4 id="h-features" data-observe=""><span class="h-text"> Features</span></h4></div>
+	<ul>
+		<li><a href="/comments">Comments</a> <button class="symbol" data-copy="//"><div class="symbol">//</div></button></li>
+		<li><a href="/features#skip">Line Skips</a></li>
+		<li><a href="/escape">Escape Sequences</a> <button class="symbol" data-copy="\"><div class="symbol">\</div></button></li>
+	</ul>
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" style="color: #ffff99;"></a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav" class="hidden">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1 selected open" href="/">Overview</a><a class="nav-sub depth1" id="sub-nav-intro" href="#intro">Introduction</a><a class="nav-sub depth1" id="sub-nav-pros-cons" href="#pros-cons">Pros &amp; Cons</a><a class="nav-sub depth1" id="sub-nav-analogy" href="#analogy">Analogy</a><a class="nav-sub depth1" id="sub-nav-containers" href="#containers">Supported Containers</a><a class="nav-sub depth1" id="sub-nav-keys" href="#keys">Supported Keys</a><a class="nav-sub depth1" id="sub-nav-values" href="#values">Supported Values</a><a class="nav-sub depth1" id="sub-nav-features" href="#features">Supported Features</a><a class="nav1" href="/containers">Containers</a><a class="nav1" href="/keys">Keys</a><a class="nav1" href="/values">Values</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Overview"]);</script>
+
+
+</body></html>

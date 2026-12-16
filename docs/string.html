@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Strings | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #99ffff;">String</h1>
+	<div class="h-wrapper" id="def"><h2 id="h-def" data-observe=""><span class="h-text"> Definition </span></h2></div><div id="div-def" data-observe="">
+	<p>
+		A string value is the most versatile and useful way of representing a string in LXON.
+		It allows for storing any string imaginable, usually following
+		<a href="/string#inline">inline syntax</a>, however with the option of
+		<a href="/string#multiline">multiline syntax</a>.
+	</p>
+	</div><div class="h-wrapper" id="inline"><h2 id="h-inline" data-observe=""><span class="h-text"> Inline Syntax </span></h2></div><div id="div-inline" data-observe="">
+	<p>
+		An inline string requires a backtick <button class="symbol" data-copy="`"><div class="symbol">`</div></button> at the start, as type declaration.
+		Everything until the terminator symbol or until the end of the line will be
+		read as the string, accepting <a href="/escape">escape sequences</a> and trimming no whitespace.
+	</p>
+	<div class="h-wrapper"><h3 id="escape"><span class="h-text"> Escaping </span></h3></div>
+	<p>
+		Inline strings require <a href="/escape">escape sequences</a> for the following characters:
+	</p>
+	<ul>
+		<li>Newline <button class="symbol" data-copy="\n"><div class="symbol">\n</div></button></li>
+		<li>Carriage Return <button class="symbol" data-copy="\r"><div class="symbol">\r</div></button></li>
+		<li>Backslash <button class="symbol" data-copy="\\"><div class="symbol">\\</div></button></li>
+		<li>Backtick <button class="symbol" data-copy="\`"><div class="symbol">\`</div></button></li>
+	</ul>
+	<div class="h-wrapper"><h3 id="whitespace"><span class="h-text"> Whitespace </span></h3></div>
+	<p>
+		Although tab representation is supported, it is reccomended to replace them with <button class="symbol" data-copy="\t"><div class="symbol">\t</div></button>.
+		This allows for better visualization as well as a shortening of the visual length of the string.
+		This does however come at the cost of an extra byte stored per tab,
+		so this decision comes down to the developper.
+	</p>
+	<p>
+		Strings trim all trailing whitespace if terminated by the end of the line.
+		Counter this by either using the terminator symbol (backtick), or replacing the last whitespace with
+		its escape code (<button class="symbol" data-copy="\s"><div class="symbol">\s</div></button> for space and <button class="symbol" data-copy="\t"><div class="symbol">\t</div></button> for tab).
+	</p>
+	</div><div class="h-wrapper" id="multiline"><h2 id="h-multiline" data-observe=""><span class="h-text"> Multiline Syntax </span></h2></div><div id="div-multiline" data-observe="">
+	<p>
+		To declare a multiline string, after the string declaration symbol (backtick <button class="symbol" data-copy="`"><div class="symbol">`</div></button>),
+		immediately end the line. This will declare the string as potentially being a multiline string.
+	</p>
+	<p>
+		Every line of the string's value must have 1 additionnal tab indentation compared to parent's indentation,
+		followed by a backtick <button class="symbol" data-copy="`"><div class="symbol">`</div></button>. The entire rest of the line will be read verbatim as the string,
+		ignoring all <a href="/escape">escape sequences</a> and trimming no whitespace.
+	</p>
+	<div class="h-wrapper"><h3 id="termination"><span class="h-text"> Termination </span></h3></div>
+	<p>
+		The multiline string is terminated by either breaking this indentation rule
+		or ommiting the required backtick <button class="symbol" data-copy="`"><div class="symbol">`</div></button> on a line.
+		When only forgetting the backtick and having properly used indentation,
+		most parsers will likely throw an error, however many could silently fail.
+	</p>
+	</div><div class="h-wrapper" id="usage"><h2 id="h-usage" data-observe=""><span class="h-text"> Usage </span></h2></div>
+	<p>
+		Here's some example usage of string values as reference:
+	</p>
+	<pre><code>{
+key: `string`
+ehh: `string
+
+multiline: `
+	`The choir sings, all maintain the same tempo.
+	`The tempo rises, thundering into a roaring crescendo.
+	`The thunder claps, the cymbals crash, the choir breathes.
+	`The choir inhales and exhales at the rhythm of the orchestrator.
+	`- God Waits for No Man (2026)
+	`
+
+array:[ `str1` `str2`
+	`str3
+	`str4``str5`
+	`str6``
+		`This is the string contents of the 7th item of the
+		`parent array. Each line is part of the same string.
+	`str8` `str9
+</code></pre>
+
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/values" style="color: #ffff99;">Values</a><a class="title-mini-slash">/</a><a class="title-mini" href="/text" style="color: #ff99ff;">Text</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #99ffff;">Str</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1" href="/containers">Containers</a><a class="nav1" href="/keys">Keys</a><a class="nav1 selected" href="/values">Values</a><a class="nav2 selected" href="/text">Text</a><a class="nav3" href="/rawstring">Raw String</a><a class="nav3 selected open" href="/string">String</a><a class="nav-sub depth3" id="sub-nav-def" href="/string#def">Definition</a><a class="nav-sub depth3" id="sub-nav-inline" href="/string#inline">Syntax Inline</a><a class="nav-sub depth3" id="sub-nav-multiline" href="/string#multiline">Syntax Multiline</a><a class="nav-sub depth3" id="sub-nav-usage" href="/string#usage">Usage</a><a class="nav3" href="/char">Char</a><a class="nav2" href="/bool">Boolean</a><a class="nav2" href="/number">Number</a><a class="nav2" href="/date">Date</a><a class="nav2" href="/monetary">Monetary</a><a class="nav2" href="/color">Color</a><a class="nav2" href="/binary">Binary</a><a class="nav2" href="/special">Special</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Values","Text","String"]);</script>
+
+
+</body></html>

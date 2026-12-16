@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Color Spaces | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #99ffff;">Color Spaces</h1>
+	<div class="h-wrapper"><h2 id="types"><span class="h-text"> Types </span></h2></div>
+	<div class="h-wrapper"><h3 id="col"><span class="h-text"> <a href="/color/srgb">SRGB Color</a> </span></h3></div>
+	<div class="h-wrapper"><h4 id="reg"><span class="h-text"> Regular </span></h4></div>
+	<p>
+		SRGB is likely the most used color space throughout technology,
+		having been created by HP and Microsoft in 1996.
+		It's universally supported, pandering to the lowest common denominator.
+		As consequence, sRGB color has the smallest color range in most if not all other color spaces.
+		It is unable of recreating higher richness colors.
+		It uses <button class="symbol" data-copy="#"><div class="symbol">#</div></button> as type declaration.
+	</p>
+	<div class="h-wrapper"><h4 id="lin"><span class="h-text"> Linear </span></h4></div>
+	<p>
+		Color is percieved by the human eye with a curve,
+		where it's very sensitive to dark colors but brighter colors not so much.
+		To make up for it, most color spaces store color modified with a curve.
+		Linear color stores color linearly, without the curve,
+		which cannot be displayed as is but is very practical for math operations.
+		It uses <button class="symbol" data-copy="="><div class="symbol">=</div></button> as type declaration.
+	</p>
+	<div class="h-wrapper"><h3 id="other"><span class="h-text"> Other Color Spaces (<a href="/color/profiled">Profiled</a>) </span></h3></div>
+	<p>
+		There are many other color spaces supported in LXON.
+		However, since they are less used by far, to save up on type declarators,
+		they all use <button class="symbol" data-copy="/"><div class="symbol">/</div></button> as type declarator,
+		alongside with a code respective to the color space and terminator symbol respective to the precision.
+	</p>
+	<p>
+		View <a href="/color/profiled#syntax">profiled color syntax</a> to see more.
+	</p>
+	<div class="h-wrapper"><h2 id="distinction"><span class="h-text"> Distinction </span></h2></div>
+	<p>
+		A color space defines how the color should be interpreted, organized and reproduced.
+		Different color spaces hold different color gamuts, with varying widths and utilities.
+	</p>
+	<p>
+		LXON supports infinite color spaces. Nevertheless, some are more important than others.
+		Consequently, the most used color space, <a href="/color/srgb">sRGB</a>, has very simple syntax.
+		Other color spaces are regrouped as <a href="/color/profiled">profiled colors</a>,
+		which has far more complexity in type declaration than the former.
+	</p>
+	<p>
+		Also, most environments dont support all color spaces, so seperating sRGB from the other,
+		less supported ones allows for implementing sRGB into the native solution,
+		while implementing profiled colors as a custom object.
+	</p>
+	<p>
+		Finally, seperating the three allows for simpler learning, where one could very comfortably
+		only learn how to read/write sRGB and linear sRGB colors, with its simple syntax,
+		and completely ignore the profiled colors altogether.
+		In many if not most cases, one might only acctually need to learn regular 8 bit sRGB.
+	</p>
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/values" style="color: #ffff99;">Values</a><a class="title-mini-slash">/</a><a class="title-mini" href="/color" style="color: #ff99ff;">Color</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #99ffff;">Spaces</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1" href="/containers">Containers</a><a class="nav1" href="/keys">Keys</a><a class="nav1 selected" href="/values">Values</a><a class="nav2" href="/text">Text</a><a class="nav2" href="/bool">Boolean</a><a class="nav2" href="/number">Number</a><a class="nav2" href="/date">Date</a><a class="nav2" href="/monetary">Monetary</a><a class="nav2 selected" href="/color">Color</a><a class="nav3 selected open" href="/color/spaces">Spaces</a><a class="nav4" href="/color/srgb">SRGB</a><a class="nav4" href="/color/profiled">Profiled</a><a class="nav3" href="/color/precisions">Precisions</a><a class="nav2" href="/binary">Binary</a><a class="nav2" href="/special">Special</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Values","Color","Spaces"]);</script>
+
+
+</body></html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Booleans | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #ff99ff;">Boolean</h1>
+	<div class="h-wrapper" id="def"><h2 id="h-def" data-observe=""><span class="h-text"> Definition </span></h2></div><div id="div-def" data-observe="">
+	<p>
+		A boolean is a value with two states, like a singular bit is. It can be either true of false.
+		This true/false combination can be used in many instances to store any binary state, such as:
+	</p>
+	<ul>
+		<li>Yes / No</li>
+		<li>On / Off</li>
+		<li>Positive / Negative</li>
+		<li>Enabled / Disabled</li>
+		<li>Online / Offline</li>
+		<li>DarkMode / LightMode</li>
+		<li>Male / Female
+			<span class="a">(No political comments being made)</span>
+		</li>
+	</ul>
+	</div><div class="h-wrapper" id="syntax"><h2 id="h-syntax" data-observe=""><span class="h-text"> Syntax </span></h2></div><div id="div-syntax" data-observe="">
+	<p>
+		A boolean is a <a href="/values#static">static value</a>. This means it doesn't acctually require any data to be stored.
+		It only requires the declaration character, that is either <button class="symbol" data-copy="&amp;"><div class="symbol">&amp;</div></button> for true or <button class="symbol" data-copy="!"><div class="symbol">!</div></button> for false.
+		Once the parser reads this declaration character, it instantly completes the value.
+	</p>
+	</div><div class="h-wrapper" id="visualization"><h2 id="h-visualization" data-observe=""><span class="h-text"> Visualization </span></h2></div><div id="div-visualization" data-observe="">
+	<p>
+		A simple trick to remembering the characters for booleans is to think of binary operators.
+	</p>
+	<p>
+		If you take true and compare it to itself using the AND operator,
+		the symbol of which being the ampersand (in programming and grammar too), it will return true.
+		If you take true and apply the not operator, the symbol of which being the exclamation mark,
+		it will return false.
+	</p>
+	</div><div class="h-wrapper" id="usage"><h2 id="h-usage" data-observe=""><span class="h-text"> Usage </span></h2></div>
+	<ul>
+		<li>If the value has only two states, use a boolean.</li>
+		<li>You can use <a href="/special">special values</a> to represent an exception to the binary value.</li>
+		<li>If the value has more then two states (Low, Medium, High), use <a href="/text">text values</a> instead.</li>
+	</ul>
+	<p>
+		Here's some example usage of booleans alongside custom values to represent stored gender information
+		(read <a href="/comments">comments</a>):
+	</p>
+	<pre><code>{
+male: &amp;
+female: !
+other: "custom gender
+secret: _
+// This ^ means undefined, which is very 
+// appropriate to use in the case where the
+// user wishes not to disclose their gender
+
+array:[ !&amp;&amp;!&amp; `string`!&amp;
+</code></pre>
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/values" style="color: #ffff99;">Values</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #ff99ff;">Bool</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1" href="/containers">Containers</a><a class="nav1" href="/keys">Keys</a><a class="nav1 selected" href="/values">Values</a><a class="nav2" href="/text">Text</a><a class="nav2 selected open" href="/bool">Boolean</a><a class="nav-sub depth2" id="sub-nav-def" href="/bool#def">Definition</a><a class="nav-sub depth2" id="sub-nav-syntax" href="/bool#syntax">Syntax</a><a class="nav-sub depth2" id="sub-nav-visualization" href="/bool#visualization">Visualization</a><a class="nav-sub depth2" id="sub-nav-usage" href="/bool#usage">Usage</a><a class="nav2" href="/number">Number</a><a class="nav2" href="/date">Date</a><a class="nav2" href="/monetary">Monetary</a><a class="nav2" href="/color">Color</a><a class="nav2" href="/binary">Binary</a><a class="nav2" href="/special">Special</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Values","Boolean"]);</script>
+
+
+</body></html>

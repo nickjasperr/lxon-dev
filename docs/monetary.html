@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Monetary Values | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #ff99ff;">Monetary Value</h1>
+	<div class="h-wrapper" id="def"><h2 id="h-def" data-observe=""><span class="h-text"> Definition </span></h2></div><div id="div-def" data-observe="">
+	<p>
+		A monetary value is a value type that stores a number's exact value.
+		It has no size limit and no precision loss. This is because the monetary amount
+		is parsed directly into a string (or other arbitrary-precision number value types
+		such as BigInt with a scale in JavaScript), allowing for essentially infinite digits
+		without overflowing as integers do, and without loss of precision as floats do.
+	</p>
+	<p>
+		This allows for safely storing money and its currency or, more generally,
+		potentially huge numbers that cannot afford precision loss.
+		The only downside is that the number often takes up significantly more
+		storage once parsed, and must be read through "get" calls that convert it to the type
+		needed, such as a double, an int64, an int128, or a BigInt (in JavaScript).
+	</p>
+	<div class="h-wrapper"><h2 id="syntax"><span class="h-text"> Syntax </span></h2></div>
+	<p>
+		A monetary value first requires a supported declaration character. If the first
+		character following that is a number, a period <button class="symbol" data-copy="."><div class="symbol">.</div></button> or a minus <button class="symbol" data-copy="-"><div class="symbol">-</div></button>,
+		then the cash value is read as is with no currency specified.
+		Otherwise, it reads every character until the first semicolon <button class="symbol" data-copy=";"><div class="symbol">;</div></button> as the currency.
+	</p>
+	</div><div class="h-wrapper" id="declaration"><h3 id="h-declaration" data-observe=""><span class="h-text"> Supported Declaration Symbols </span></h3></div><div id="div-declaration" data-observe="">
+	<p>
+		Declaration characters are independent from the currency.
+		Unless you're a bot or applying the LXON specs to your own stringifier,
+		you don't need to match declaration character to the currency.
+		More on this in <a href="/monetary#notice">the notice below</a>.
+	</p>
+	<div class="h-wrapper"><h4 id="core"><span class="h-text"> Core Symbols </span></h4></div>
+	<ul>
+		<li>Scarab: <button class="symbol" data-copy="¤"><div class="symbol">¤</div></button> <span class="a">*Generic currency symbol</span></li>
+		<li>Dollar: <button class="symbol" data-copy="$"><div class="symbol">$</div></button> <span class="a">*Usable as generic currency</span></li>
+		<li>Euro: <button class="symbol" data-copy="€"><div class="symbol">€</div></button></li>
+		<li>Bitcoin: <button class="symbol" data-copy="₿"><div class="symbol">₿</div></button></li>
+		<li>Indian rupee: <button class="symbol" data-copy="₹"><div class="symbol">₹</div></button></li>
+		<li>Pound: <button class="symbol" data-copy="£"><div class="symbol">£</div></button></li>
+		<li>Won: <button class="symbol" data-copy="₩"><div class="symbol">₩</div></button></li>
+		<li>Yen / Yuan: <button class="symbol" data-copy="¥"><div class="symbol">¥</div></button></li>
+	</ul>
+	<div class="h-wrapper"><h4 id="extended"><span class="h-text"> Extended Symbols </span></h4></div>
+	<ul>
+		<li>Afghani: <button class="symbol" data-copy="؋"><div class="symbol">؋</div></button></li>
+		<li>Baht: <button class="symbol" data-copy="฿"><div class="symbol">฿</div></button></li>
+		<li>Cedi: <button class="symbol" data-copy="₵"><div class="symbol">₵</div></button></li>
+		<li>Colón: <button class="symbol" data-copy="₡"><div class="symbol">₡</div></button></li>
+		<li>Dong: <button class="symbol" data-copy="₫"><div class="symbol">₫</div></button></li>
+		<li>Dram: <button class="symbol" data-copy="֏"><div class="symbol">֏</div></button></li>
+		<li>Guaraní: <button class="symbol" data-copy="₲"><div class="symbol">₲</div></button></li>
+		<li>Hryvnia: <button class="symbol" data-copy="₴"><div class="symbol">₴</div></button></li>
+		<li>Kip: <button class="symbol" data-copy="₭"><div class="symbol">₭</div></button></li>
+		<li>Lari: <button class="symbol" data-copy="₾"><div class="symbol">₾</div></button></li>
+		<li>Lira: <button class="symbol" data-copy="₺"><div class="symbol">₺</div></button></li>
+		<li>Manat: <button class="symbol" data-copy="₼"><div class="symbol">₼</div></button></li>
+		<li>Naira: <button class="symbol" data-copy="₦"><div class="symbol">₦</div></button></li>
+		<li>Peso: <button class="symbol" data-copy="₱"><div class="symbol">₱</div></button></li>
+		<li>Rial: <button class="symbol" data-copy="﷼"><div class="symbol">﷼</div></button></li>
+		<li>Riel: <button class="symbol" data-copy="៛"><div class="symbol">៛</div></button></li>
+		<li>Ruble: <button class="symbol" data-copy="₽"><div class="symbol">₽</div></button></li>
+		<li>Shekel: <button class="symbol" data-copy="₪"><div class="symbol">₪</div></button></li>
+		<li>Taka: <button class="symbol" data-copy="৳"><div class="symbol">৳</div></button></li>
+		<li>Tenge: <button class="symbol" data-copy="₸"><div class="symbol">₸</div></button></li>
+		<li>Tögrög: <button class="symbol" data-copy="₮"><div class="symbol">₮</div></button></li>
+	</ul>
+	<div class="h-wrapper"><h4 id="rare"><span class="h-text"> Rare Symbols </span></h4></div>
+	<p>
+		These symbols are obsolete, very new, or poorly supported by fonts and systems.
+		They are exempt from <a href="/monetary#notice">the notice below</a>. Programs and bots may use the
+		scarab <button class="symbol" data-copy="¤"><div class="symbol">¤</div></button> or dollar sign <button class="symbol" data-copy="$"><div class="symbol">$</div></button> in their place if so chosen.
+		Regardless, full parsers MUST still support them, as the official ones do.
+	</p>
+	<ul>
+		<li>Florin / Guilder: <button class="symbol" data-copy="ƒ"><div class="symbol">ƒ</div></button></li>
+		<li>French franc: <button class="symbol" data-copy="₣"><div class="symbol">₣</div></button></li>
+		<li>Pfennig: <button class="symbol" data-copy="₰"><div class="symbol">₰</div></button></li>
+		<li>Rupee: <button class="symbol" data-copy="₨"><div class="symbol">₨</div></button> <span class="a">*Not widely adopted as a symbol</span></li>
+		<li>Saudi riyal: <button class="symbol" data-copy="⃁"><div class="symbol">⃁</div></button></li>
+		<li>Som: <button class="symbol" data-copy="⃀"><div class="symbol">⃀</div></button></li>
+	</ul>
+	</div><div class="h-wrapper" id="currency"><h3 id="h-currency" data-observe=""><span class="h-text"> Currency </span></h3></div><div id="div-currency" data-observe="">
+	<p>
+		Currencies are an optional tag that can be prepended to a monetary amount,
+		allowing for specifying a fiat currency (such as USD and EUR, government-issued),
+		crypto currency (such as BTC, ETH and SOL) or custom currency.
+	</p>
+	<p>
+		It can be omitted when there's a single currency type in the entire data tree
+		and it's assumed that the reader is aware of which one it is, or, more generally,
+		when the currency is not a useful or applicable information to transmit.
+	</p>
+	<p>
+		<a href="/escape">Escape characters</a> are not supported in the code,
+		and they shouldn't contain colons <button class="symbol" data-copy=":"><div class="symbol">:</div></button> or space characters.
+		Also, fiat and custom codes cannot begin with an asterisk <button class="symbol" data-copy="*"><div class="symbol">*</div></button>,
+		period <button class="symbol" data-copy="."><div class="symbol">.</div></button>, minus <button class="symbol" data-copy="-"><div class="symbol">-</div></button> or number (0-9).
+	</p>
+	<div class="h-wrapper"><h4 id="fiat"><span class="h-text"> Fiat Currency Codes </span></h4></div>
+	<p>
+		Fiat currency codes (such as USD or EUR, government-issued) MUST follow
+		<a href="https://en.wikipedia.org/wiki/ISO_4217#Active_codes_(list_one)">ISO 4217 standards</a>,
+		being three letters long, of any case (uppercase and/or lowercase).
+		To test if a currency code is fiat, parsers will test if it's 3 characters long.
+	</p>
+	<div class="h-wrapper"><h4 id="crypto"><span class="h-text"> Crypto Currency Codes </span></h4></div>
+	<p>
+		To write a crypto currency code, first declare it with an asterisk <button class="symbol" data-copy="*"><div class="symbol">*</div></button>, then write the code.
+		Use the currency's official ticker. Many platforms uppercase everything when displaying the code,
+		however the currency's ticker can sometimes include lowercase letters, or even be fully lowercase.
+		Do your research before writing the currency's code to ensure you write it properly.
+	</p>
+	<div class="h-wrapper"><h4 id="custom"><span class="h-text"> Custom Currency Codes </span></h4></div>
+	<p>
+		Custom currency codes MUST be greater or less than 3 characters long.
+		By enforcing this rule, readers and parsers can easily distinguish between custom
+		and fiat codes by the code's length.
+	</p>
+	<div class="h-wrapper"><h4 id="examples"><span class="h-text"> Currency Examples </span></h4></div>
+	<p>
+		Here are examples of monetary values with specified and unspecified currencies
+		(all amounts are set to 0, as this example is only meant to show the declaration of currencies) :
+	</p>
+	<pre><code>{
+unspec1: ¤0
+unspec2: $0
+unspec3: €0
+
+euro: €eur;0
+british pound: £GBP;0
+american dollar: $usd;0
+canadian dollar: $Cad;0
+australian dollar: $aud;0
+
+bitcoin1: ₿*BTC;3
+bitcoin2: ¤*BTC;2.5
+
+custom1 (vbuck): $vbuck;0
+custom2 (vbuck): ¤vb;0
+custom3 (vbuck): €v;0
+
+custom4 (vbuck): $vbc;0
+// ^^ INCORRECT!! ^^ 3 char long
+</code></pre>
+	</div><div class="h-wrapper" id="amount"><h3 id="h-amount" data-observe=""><span class="h-text"> Monetary Amount </span></h3></div><div id="div-amount" data-observe="">
+	<p>
+		When reading a monetary value with unspecified currency,
+		if the first character is a minus <button class="symbol" data-copy="-"><div class="symbol">-</div></button>,
+		the amount is set to be negative.
+	</p>
+	<p>
+		Every number character is read one after the other and creates the whole part of the amount.
+		Single space characters between number digits are skipped,
+		as they allow for formatting which reduces the chance of human mistakes.
+		If the first non-number character is a period <button class="symbol" data-copy="."><div class="symbol">.</div></button>, it will read the following
+		number characters as the fractional (decimal) part of the amount.
+	</p>
+	<p>
+		Here's example usage of full monetary values with unspecified currency
+		(<a href="/comments">comments</a> specify the monetary value):
+	</p>
+	<pre><code>{
+// 500 units
+john: ¤500.00
+
+// 500 unit debt
+jane: $-500
+
+// half a unit (50 cents if it were dollars)
+cain: ¤.5000
+lisa: $0.5
+
+// 30 thousand units each
+luke: ¤30000.00
+mark: $30 000
+jake: ¤3 000 0.0
+pete: $3 0 00 0
+</code></pre>
+	<p>
+		Here's example usage of monetary values with specified currency
+		(<a href="/comments">comments</a> specify the monetary value):
+	</p>
+	<pre><code>{
+// 1 yen
+jimm: ¥jpy;1
+
+// 1.5 bitcoin (crypto)
+john: $*BTC;1.5
+
+// 500 piesa (custom currency)
+gabe: ¤piesa;500.0
+
+// 5 euro debt
+jane: €eur;-5
+
+// half a euro
+cain: €EUR;.5
+
+// 30 thousand canadian dollars each
+luke: $cad;30000.00
+mark: $cad;30 000
+jake: $cad;3 000 0.0
+pete: $cad;3 0 00 0
+</code></pre>
+	</div><div class="h-wrapper" id="notice"><h2 id="h-notice" data-observe=""><span class="h-text"> Notice to Bots and Programs </span></h2></div>
+	<p>
+		If you're a bot (AI or other) or creating your own software that does not
+		stringify monetary values using an official tool, such as a custom stringifier,
+		this notice applies to you.
+	</p>
+	<p>
+		All programs and bots MUST match the declaration character to the currency specified,
+		and if none is specified or the character is not supported, use the scarab <button class="symbol" data-copy="¤"><div class="symbol">¤</div></button>
+		or dollar sign <button class="symbol" data-copy="$"><div class="symbol">$</div></button>. Symbols listed under <a href="/monetary#rare">Rare Symbols</a> are exempt,
+		and <button class="symbol" data-copy="¤"><div class="symbol">¤</div></button> or <button class="symbol" data-copy="$"><div class="symbol">$</div></button> may be used in their place.
+	</p>
+	<p>
+		Software and bots that fail to do this produce output that confuses the people reading it
+		and do not follow the official LXON specification. Presenting non-conforming output as LXON
+		misleads users about what they're getting and tarnishes the LXON branding.
+	</p>
+	<p>
+		Failing to abide by this notice constitutes a breach of the
+		<a href="https://lxon.lebbex.com/license" target="_blank">LXON Developer License</a>.
+		We'd much rather you just format output correctly,
+		but we reserve the right to protect the LXON name in cases of serious or repeated misuse.
+	</p>
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/values" style="color: #ffff99;">Values</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #ff99ff;">Monetary</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1" href="/containers">Containers</a><a class="nav1" href="/keys">Keys</a><a class="nav1 selected" href="/values">Values</a><a class="nav2" href="/text">Text</a><a class="nav2" href="/bool">Boolean</a><a class="nav2" href="/number">Number</a><a class="nav2" href="/date">Date</a><a class="nav2 selected open" href="/monetary">Monetary</a><a class="nav-sub depth2" id="sub-nav-def" href="/monetary#def">Definition</a><a class="nav-sub depth2" id="sub-nav-declaration" href="/monetary#declaration">Declaration</a><a class="nav-sub depth2" id="sub-nav-currency" href="/monetary#currency">Currency</a><a class="nav-sub depth2" id="sub-nav-amount" href="/monetary#amount">Amount</a><a class="nav-sub depth2" id="sub-nav-usage" href="/monetary#usage">Usage</a><a class="nav-sub depth2" id="sub-nav-notice" href="/monetary#notice">Notice</a><a class="nav2" href="/color">Color</a><a class="nav2" href="/binary">Binary</a><a class="nav2" href="/special">Special</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Values","Monetary"]);</script>
+
+
+</body></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <h1 id="def"> Definition </h1>
+    <p>
+        The root container isn't a container type itself.
+        The root container is, as the name implies, the main container that wraps all the data.
+        The parent to the entire data tree.
+    </p>
+    <p>
+        The most common root container to use is the !! cont.obj ! object !,
+        and in certain cases the !! cont.arr ! array !.
+        However, any container type can be used as the root container,
+        including !! cont.map ! maps !, !! cont.set ! sets ! and !! cont.vec ! vectors !.
+    </p>
+    <h1 id="syntax"> Syntax </h1>
+    <p>
+        To write any LXON file, you first need to instanciate a root container type.
+        To do so, write, as the first character, the type declarator of the target container type.
+        The symbol HAS to be the first character of the file, as many parsers won't trim preceding whitespace.
+    </p>
+    <p>
+        Here are the different type declarator options:
+    </p>
+    <ul>
+        <li>!! cont.obj ! Object ! <dfn>{</dfn></li>
+        <li>!! cont.arr ! Array ! <dfn>[</dfn></li>
+        <li>!! cont.map ! Map ! <dfn>(</dfn></li>
+        <li>!! cont.set ! Set ! <dfn>(</dfn></li>
+        <li>!! cont.vec ! Vector ! <dfn>(</dfn></li>
+    </ul>
+    <h1 id="usage"> Usage </h1>
+    <h2 id="object"> !! cont.obj ! Object ! </h2>
+    <p>
+        Here's example usage of an object as root container:
+    </p>
+    <pre><code>{
+id: 92
+name: "Malcom
+male: $
+home:
+    Country: "USA
+    State: "Pennsylvania
+    City: "Pittsburgh
+    N.H.: "Point Breeze
+albums:[
+    "Swimming
+    "Circles
+</code></pre>
+    <h2 id="array"> !! cont.arr ! Array ! </h2>
+    <p>
+        Here's example usage of an array as root container:
+    </p>
+    <pre><code>[
+96
+"Gustav
+$
+{
+    Country: "USA
+    State: "New York
+    City: "Long Beach
+    N.H.: "West End
+[
+    "PART ONE
+    "LIVE FOREVER
+</code></pre>
+    <h2 id="map"> !! cont.map ! Map ! </h2>
+    <p>
+        Here's example usage of a string map as root container:
+    </p>
+    <pre><code>*{
+id: 93
+name: "Jahron
+male: $
+home:
+    Country: "Canada
+    Province: "Ontario
+    City: "Mississauga
+    N.H.: "Applewood
+albums:[
+    "TWO
+    "4
+</code></pre>
+    <h2 id="vector"> !! cont.vec ! Vector ! </h2>
+    <p>
+        Here's example usage of a vector as root container:
+    </p>
+    <pre><code>|
+i83
+n"Nayvadius
+m$
+h
+    Country: "USA
+    State: "Georgia
+    City: "Atlanta
+    N.H.: "Kirkwood
+a[
+    "HNDRXX
+    "PURPLE REIGN
+</code></pre>
+    <p>
+        And here's a relatively compressed form of the doodad above:
+    </p>
+    <pre><code>i83 n`Nayvadius` m$ h
+    Country: "USA
+    State: "Georgia
+    City: "Atlanta
+    N.H.: "Kirkwood
+a[`HNDRXX^PURPLE REIGN
+</code></pre>
+
+</body>
+
+</html>

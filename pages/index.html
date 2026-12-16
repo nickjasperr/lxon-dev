@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="intro"> Introduction </h1>
+	<p>
+		LXON™ is a serialization format used to store data into readable, non verbose text.
+		That text can then be parsed, extracting the data back into computer workable objects.
+	</p>
+	<p>
+		Its primary use cases are:
+	</p>
+	<ul>
+		<li>
+			Storing data on files locally in order to load them (such as game saves, settings, config files, etc.)
+		</li>
+		<li>
+			Uploading data to a local HTTP server to allow for data exchange
+			or general communication between two apps.
+		</li>
+		<li>
+			Creating request and response packets for modern Web APIs where the size,
+			feature and type benefits far outweigh the need for a globally, easily accessible data language.
+			This is very rare.
+		</li>
+	</ul>
+	<h2 id="pros-cons"> Pros & Cons </h2>
+	<h3 id="pros"> Pros </h3>
+	<ol>
+		<li>
+			Support for a lot of different container and value types,
+			allowing for better data representation.
+		</li>
+		<li>
+			Requiring little syntax, resulting in smaller, less verbose files.
+		</li>
+		<li>
+			Requiring little syntax, making it faster and more enjoyable to write.
+		</li>
+		<li>
+			Heavily based on JSON, where someone who understands the JSON fundamentals
+			could easily pick up the basics of the format within a short explanation.
+		</li>
+		<li>
+			Very intuitive syntax rules, having been refined by me personally (Nick Jasper)
+			for countless months.
+		</li>
+		<li>
+			The basics of the format are what's used 90% of the time,
+			the more advanced stuff (colors, maps, etc.) are only used in specific scenerios
+			and can be ignored in most cases.
+		</li>
+		<li>
+			A LXON file can be very spaced out and readable,
+			or a single, ultra-compressed line of data, or anywhere in between.
+		</li>
+	</ol>
+	<h3 id="cons"> Cons </h3>
+	<ol>
+		<li>
+			More syntax rules, upping the barrier to entry if wishing to learn and remember
+			the entire format or to read/edit complex LXON files.
+		</li>
+		<li>
+			Less of an industry standard than the more limited alternatives like JSON, YAML and (god forbid) XML.
+		</li>
+		<li>
+			The whole entire documentation is written by me, a human, with no usage of AI.
+			This means it could be harder to read at and understand, but at least there's personality in it.
+		</li>
+	</ol>
+	<h2 id="analogy"> Analogy </h2>
+	<p>
+		The !! cont.root ! root object ! is a store.
+	</p>
+	<p>
+		Inside the store, we can add items that clients can purchase or browse.
+		Those items are !! vals ! values !.
+	</p>
+	<p>
+		We organize those items using boxes, shelves, rooms, or within the root itself.
+		Things that can hold groups of items together, those are !! containers ! containers !.
+		We can even put containers inside of other containers, known as nesting (nested containers).
+	</p>
+	<p>
+		In order to find the items or containers inside the parent container, we assign them labels.
+		The labels are the !! keys ! keys !, used by
+		!! containers.objects ! objects !, !! containers.maps ! maps ! and !! containers.vec ! vecs !.
+		!! containers.arrays ! Arrays ! and !! containers.sets ! sets !
+		use invisible and automatically assigned labels known as indexes.
+	</p>
+	<h1 id="supported"> Supported Types & Features </h1>
+	<p>
+		LXON™ supports 4 container types, 8 key types, 12 value types (excluding containers),
+		and 2 main features, along with infinite color and currency types.
+		Any and all data can be represented through LXON,
+		and is made easy and unambiguous through the supported types.
+	</p>
+	<h3 id="containers"> Containers </h3>
+	<ul>
+		<li>!! conts.obj ! Object ! <dfn>{ with }</dfn></li>
+		<li>!! conts.arr ! Array ! <dfn>[ with ]</dfn></li>
+		<li>!! conts.map ! Map ! <dfn>*{ with }</dfn></li>
+		<li>!! conts.set ! Set ! <dfn>*[ with ]</dfn></li>
+		<li>!! conts.vec ! Vector ! <dfn></dfn></li>
+	</ul>
+	<h3 id="keys"> Keys </h3>
+	<ul>
+		<li>!! keys.str ! String ! <dfn>"</dfn></li>
+		<li>!! keys.char ! Char ! <dfn>'</dfn></li>
+		<li>!! keys.bool ! Boolean ! <dfn>&</dfn></li>
+		<li>!! keys.num ! Number ! <dfn>.</dfn></li>
+		<li>!! keys.date ! Date ! <dfn>^</dfn></li>
+		<li>!! keys.mon ! Monetary ! <dfn>mon</dfn> <span class="a">!! vals.mon.dec ! View supported symbols !</span>
+		</li>
+		<li>!! keys.col ! Color !
+			<ul>
+				<li> SRGB Color <dfn>#</dfn></li>
+				<li> Linear SRGB Color <dfn>=</dfn></li>
+				<li> Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+				<li> Linear Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+			</ul>
+		</li>
+	</ul>
+	<h3 id="values"> Values </h3>
+	<ul>
+		<li>!! vals.text.full ! Full String ! <dfn>"</dfn></li>
+		<li>!! vals.text.str ! String ! <dfn>`</dfn></li>
+		<li>!! vals.text.char ! Char ! <dfn>'</dfn></li>
+		<li>!! vals.bool ! Boolean ! <dfn>& or !</dfn></li>
+		<li>!! vals.num ! Number ! <dfn></dfn>
+			<ul>
+				<li>NaN <dfn>-</dfn></li>
+				<li>+Infinity <dfn>% or +%</dfn></li>
+				<li>-Infinity<dfn>-%</dfn></li>
+			</ul>
+		</li>
+		<li>!! vals.date ! Date ! <dfn>^</dfn></li>
+		<li>!! vals.mon ! Monetary ! <dfn>mon</dfn> <span class="a">!! vals.mon.dec ! View supported symbols !</span>
+		</li>
+		<li>!! vals.col ! Color !
+			<ul>
+				<li> SRGB Color <dfn>#</dfn></li>
+				<li> Linear SRGB Color <dfn>=</dfn></li>
+				<li> Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+				<li> Linear Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+			</ul>
+		</li>
+		<li>!! vals.bin ! Binary ! <dfn>?</dfn></li>
+		<li>!! vals.special ! Special !
+			<ul>
+				<li>Null <dfn>~</dfn></li>
+				<li>Undefined <dfn>_</dfn></li>
+			</ul>
+		</li>
+	</ul>
+	<h3 id="features"> Features</h3>
+	<ul>
+		<li>!! other.comments ! Comments ! <dfn>//</dfn></li>
+		<li>!! feat.skip ! Line Skips !</li>
+		<li>!! other.escape ! Escape Sequences ! <dfn>\</dfn></li>
+	</ul>
+</body>
+
+</html>

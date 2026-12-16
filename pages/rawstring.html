@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="def"> Definition </h1>
+	<p>
+		A raw string is the simplest way of representing a string in LXON.
+		It doesn't allow for !! other.escape ! escape characters !,
+		which is what makes it so simple, but also limits it heavily for many use cases.
+	</p>
+	<p>
+		The only use case for a raw string is for a single-line string with no trailing whitespace.
+		This makes it perfect for usernames, titles, email addresses, URLs, file names and paths,
+		IDs, tags, labels, version numbers, country codes, etc.
+	</p>
+	<h1 id="syntax"> Syntax </h1>
+	<p>
+		A raw string requires a double quote <dfn>"</dfn> at the start as a type declaration.
+		The entire rest of the line will be read verbatim as the string.
+		!! other.escape ! Escape sequences ! are not supported.
+	</p>
+	<p>
+		The only way to end a raw string is with a newline or end of file.
+		This means raw strings are not to be used for inline data unless it's the last element of the line.
+	</p>
+	<p>
+		All trailing whitespace is removed. This ensures no accidental,
+		invisible input makes its way into the data.
+		To represent a string with trailing whitespace, use a
+		!! val.text.str ! regular string ! instead.
+	</p>
+	<h1 id="usage"> Usage </h1>
+	<p>
+		Here's some example usage of raw string values as reference
+		(some strings have invisible trailing whitespace that gets trimmed):
+	</p>
+	<pre><code>{
+name: "Heather Mason
+
+residence:
+	street: "Bergen
+	apartment: "Daisy Villa       
+	room: "102
+
+aliases:[
+	"Cheryl Mason		
+	"Alessa Gillespie
+</code></pre>
+
+</body>
+
+</html>

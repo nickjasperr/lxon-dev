@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="def"> Definition </h1>
+	<p>
+		A boolean is a value with two states, like a singular bit is. It can be either true of false.
+		This true/false combination can be used in many instances to store any binary state, such as:
+	</p>
+	<ul>
+		<li>Yes / No</li>
+		<li>On / Off</li>
+		<li>Positive / Negative</li>
+		<li>Enabled / Disabled</li>
+		<li>Online / Offline</li>
+		<li>DarkMode / LightMode</li>
+		<li>Male / Female
+			<span class="a">(No political comments being made)</span>
+		</li>
+	</ul>
+	<h1 id="syntax"> Syntax </h1>
+	<p>
+		A boolean is a !! val.static ! static value !. This means it doesn't acctually require any data to be stored.
+		It only requires the declaration character, that is either <dfn>&</dfn> for true or <dfn>!</dfn> for false.
+		Once the parser reads this declaration character, it instantly completes the value.
+	</p>
+	<h1 id="visualization"> Visualization </h1>
+	<p>
+		A simple trick to remembering the characters for booleans is to think of binary operators.
+	</p>
+	<p>
+		If you take true and compare it to itself using the AND operator,
+		the symbol of which being the ampersand (in programming and grammar too), it will return true.
+		If you take true and apply the not operator, the symbol of which being the exclamation mark,
+		it will return false.
+	</p>
+	<h1 id="usage"> Usage </h1>
+	<ul>
+		<li>If the value has only two states, use a boolean.</li>
+		<li>You can use !! val.special ! special values ! to represent an exception to the binary value.</li>
+		<li>If the value has more then two states (Low, Medium, High), use !! val.text ! text values ! instead.</li>
+	</ul>
+	<p>
+		Here's some example usage of booleans alongside custom values to represent stored gender information
+		(read !! other.comments ! comments !):
+	</p>
+	<pre><code>{
+male: &
+female: !
+other: "custom gender
+secret: _
+// This ^ means undefined, which is very 
+// appropriate to use in the case where the
+// user wishes not to disclose their gender
+
+array:[ !&&!& `string`!&
+</code></pre>
+</body>
+
+</html>

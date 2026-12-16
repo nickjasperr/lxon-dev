@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+	<h1 id="def"> Definition </h1>
+	<p>
+		A char value allows for storing any single character string, including empty characters.
+		In target languages that support distinct character types (C, Java, Rust, etc.),
+		these are converted to those types. For those that do not,
+		these are converted to either simple strings or wrapper objects.
+	</p>
+	<h1 id="syntax"> Syntax </h1>
+	<p>
+
+		A char requires a single quote <dfn>'</dfn> at the start, as type declaration.
+		The following character is treated as the full contents of the value (or char if the language supports it).
+	</p>
+	<p>
+		If there is no character after the type declaration (end of line),
+		the char's value will be empty. This can also be done with <dfn>\e</dfn> (more on this below).
+	</p>
+	<h2 id="escaping"> Escaping </h2>
+	<p>
+		Chars require !! other.escape ! escape sequences ! for the following characters:
+	</p>
+	<ul>
+		<li>Newline <dfn>\n</dfn></li>
+		<li>Carriage Return <dfn>\r</dfn></li>
+		<li>Backslash <dfn>\\</dfn></li>
+		<li>Empty Character <dfn>\e</dfn></li>
+	</ul>
+	<h2 id="important"> Important </h2>
+	<p>
+		The char value ends after the first character, so trailing single quotes don't acctually close the string,
+		they announces the start of a new string character.
+	</p>
+	<p>
+		Although it's supported to type a litteral space or tab character following the single quote to set the value to
+		such,
+		it is standardized to use the !! other.escape ! escape character ! alternative of the whitespace
+		(such as <dfn>\s</dfn> and <dfn>\t</dfn> respectively).
+		This makes it more visible and safe.
+	</p>
+	<h1 id="usage"> Usage </h1>
+	<p>
+		Here's some example usage of char values as reference:
+	</p>
+	<pre><code>{
+letterA: 'A
+newline: '\n
+empty1: '
+empty2: '\e
+
+array:[ 'r 'S '@
+	'#'w'W'\e'.
+</code></pre>
+
+</body>
+
+</html>

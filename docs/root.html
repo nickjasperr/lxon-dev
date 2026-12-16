@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Root Containers | LXON</title>
+	<link rel="icon" href="/ressources/lxon.png" type="image/png">
+	<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400&amp;display=swap">
+	<link rel="stylesheet" href="/ressources/styles.css">
+	<link rel="stylesheet" href="/ressources/style-doc.css">
+</head>
+<body>
+	<canvas id="noise-canvas"></canvas>
+	<div class="content" id="content"><h1 class="title" style="color: #ff99ff;">Root Container</h1>
+    <div class="h-wrapper" id="def"><h2 id="h-def" data-observe=""><span class="h-text"> Definition </span></h2></div><div id="div-def" data-observe="">
+    <p>
+        The root container isn't a container type itself.
+        The root container is, as the name implies, the main container that wraps all the data.
+        The parent to the entire data tree.
+    </p>
+    <p>
+        The most common root container to use is the <a href="/object">object</a>,
+        and in certain cases the <a href="/array">array</a>.
+        However, any container type can be used as the root container,
+        including <a href="/map">maps</a>, <a href="/set">sets</a> and <a href="/vector">vectors</a>.
+    </p>
+    </div><div class="h-wrapper" id="syntax"><h2 id="h-syntax" data-observe=""><span class="h-text"> Syntax </span></h2></div><div id="div-syntax" data-observe="">
+    <p>
+        To write any LXON file, you first need to instanciate a root container type.
+        To do so, write, as the first character, the type declarator of the target container type.
+        The symbol HAS to be the first character of the file, as many parsers won't trim preceding whitespace.
+    </p>
+    <p>
+        Here are the different type declarator options:
+    </p>
+    <ul>
+        <li><a href="/object">Object</a> <button class="symbol" data-copy="{"><div class="symbol">{</div></button></li>
+        <li><a href="/array">Array</a> <button class="symbol" data-copy="["><div class="symbol">[</div></button></li>
+        <li><a href="/map">Map</a> <button class="symbol" data-copy="("><div class="symbol">(</div></button></li>
+        <li><a href="/set">Set</a> <button class="symbol" data-copy="("><div class="symbol">(</div></button></li>
+        <li><a href="/vector">Vector</a> <button class="symbol" data-copy="("><div class="symbol">(</div></button></li>
+    </ul>
+    <div class="h-wrapper"><h2 id="usage"><span class="h-text"> Usage </span></h2></div>
+    </div><div class="h-wrapper" id="object"><h3 id="h-object" data-observe=""><span class="h-text"> <a href="/object">Object</a> </span></h3></div><div id="div-object" data-observe="">
+    <p>
+        Here's example usage of an object as root container:
+    </p>
+    <pre><code>{
+id: 92
+name: "Malcom
+male: $
+home:
+    Country: "USA
+    State: "Pennsylvania
+    City: "Pittsburgh
+    N.H.: "Point Breeze
+albums:[
+    "Swimming
+    "Circles
+</code></pre>
+    </div><div class="h-wrapper" id="array"><h3 id="h-array" data-observe=""><span class="h-text"> <a href="/array">Array</a> </span></h3></div><div id="div-array" data-observe="">
+    <p>
+        Here's example usage of an array as root container:
+    </p>
+    <pre><code>[
+96
+"Gustav
+$
+{
+    Country: "USA
+    State: "New York
+    City: "Long Beach
+    N.H.: "West End
+[
+    "PART ONE
+    "LIVE FOREVER
+</code></pre>
+    </div><div class="h-wrapper" id="map"><h3 id="h-map" data-observe=""><span class="h-text"> <a href="/map">Map</a> </span></h3></div><div id="div-map" data-observe="">
+    <p>
+        Here's example usage of a string map as root container:
+    </p>
+    <pre><code>*{
+id: 93
+name: "Jahron
+male: $
+home:
+    Country: "Canada
+    Province: "Ontario
+    City: "Mississauga
+    N.H.: "Applewood
+albums:[
+    "TWO
+    "4
+</code></pre>
+    </div><div class="h-wrapper" id="vector"><h3 id="h-vector" data-observe=""><span class="h-text"> <a href="/vector">Vector</a> </span></h3></div>
+    <p>
+        Here's example usage of a vector as root container:
+    </p>
+    <pre><code>|
+i83
+n"Nayvadius
+m$
+h
+    Country: "USA
+    State: "Georgia
+    City: "Atlanta
+    N.H.: "Kirkwood
+a[
+    "HNDRXX
+    "PURPLE REIGN
+</code></pre>
+    <p>
+        And here's a relatively compressed form of the doodad above:
+    </p>
+    <pre><code>i83 n`Nayvadius` m$ h
+    Country: "USA
+    State: "Georgia
+    City: "Atlanta
+    N.H.: "Kirkwood
+a[`HNDRXX^PURPLE REIGN
+</code></pre>
+
+	</div>
+	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>
+	<button class="site-tab"><img alt="Tab" src="/ressources/ham.png"></button>
+	<div class="site-mini-nav"><div class="nav-title"><a class="title-mini" href="/containers" style="color: #ffff99;">Containers</a><a class="title-mini-slash">/</a><a class="title-mini" style="color: #ff99ff;">Root</a></div></div>
+	<footer class="site-footer">©Lebbex 2026. All rights reserved.</footer>
+	<div id="nav">
+		<input id="search" type="text" name="search" placeholder="Search..." autocomplete="off">
+		<nav id="nav-scroll" data-lenis-prevent=""><div id="nav-inner"><a class="nav1" href="/">Overview</a><a class="nav1 selected" href="/containers">Containers</a><a class="nav2 selected open" href="/root">Root</a><a class="nav-sub depth2" id="sub-nav-def" href="/root#def">Definition</a><a class="nav-sub depth2" id="sub-nav-syntax" href="/root#syntax">Syntax</a><a class="nav-sub depth2" id="sub-nav-object" href="/root#object">Usage (Object)</a><a class="nav-sub depth2" id="sub-nav-array" href="/root#array">Usage (Array)</a><a class="nav-sub depth2" id="sub-nav-map" href="/root#map">Usage (Map)</a><a class="nav-sub depth2" id="sub-nav-set" href="/root#set">Usage (Set)</a><a class="nav-sub depth2" id="sub-nav-vector" href="/root#vector">Usage (Vector)</a><a class="nav2" href="/object">Object</a><a class="nav2" href="/array">Array</a><a class="nav2" href="/map">Map</a><a class="nav2" href="/set">Set</a><a class="nav2" href="/vector">Vector</a><a class="nav1" href="/keys">Keys</a><a class="nav1" href="/values">Values</a><a class="nav1" href="/features">Features</a></div></nav>
+	</div>
+	<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+	<script src="/ressources/fog.js"></script>
+	<script src="/ressources/nav-tree/overview.js"></script>
+	<script src="/ressources/nav-tree/containers.js"></script>
+	<script src="/ressources/nav-tree/keys.js"></script>
+	<script src="/ressources/nav-tree/values.js"></script>
+	<script src="/ressources/nav-tree/features.js"></script>
+	<script src="/ressources/docu.js"></script>
+	<script>docu.init(["Containers","Root"]);</script>
+
+
+</body></html>
