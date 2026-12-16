@@ -100,8 +100,8 @@
 	</p>
 	<div class="h-wrapper"><h2 id="supported"><span class="h-text"> Supported Types &amp; Features </span></h2></div>
 	<p>
-		LXON™ supports 4 container types, 8 key types, 12 value types (excluding containers),
-		and 2 main features, along with infinite color and currency types.
+		LXON™ supports 5 container types, 8 key types, 11 value types (excluding containers),
+		and 3 main features, along with infinite color and currency types.
 		Any and all data can be represented through LXON,
 		and is made easy and unambiguous through the supported types.
 	</p>
@@ -123,11 +123,10 @@
 		<li><a href="/keys/monetary">Monetary</a> <button class="symbol" data-copy="¤"><div class="symbol">¤<span class="symbol-text">,</span></div><div class="symbol">$<span class="symbol-text">,</span></div><div class="symbol">€<span class="symbol-text">,</span></div><div class="symbol-text">or others</div></button> <span class="a"><a href="/monetary#declaration">View supported symbols</a></span>
 		</li>
 		<li><a href="/keys/color">Color</a>
+			<span class="a">(2 different key types)</span>
 			<ul>
-				<li> SRGB Color <button class="symbol" data-copy="#"><div class="symbol">#</div></button></li>
-				<li> Linear SRGB Color <button class="symbol" data-copy="="><div class="symbol">=</div></button></li>
-				<li> Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
-				<li> Linear Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
+				<li> SRGB Color <button class="symbol" data-copy="#"><div class="symbol">#</div><div class="symbol-text">or</div><div class="symbol">=</div></button></li>
+				<li> Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Complex type declaration</span></li>
 			</ul>
 		</li>
 	</ul>
@@ -148,11 +147,14 @@
 		<li><a href="/monetary">Monetary</a> <button class="symbol" data-copy="¤"><div class="symbol">¤<span class="symbol-text">,</span></div><div class="symbol">$<span class="symbol-text">,</span></div><div class="symbol">€<span class="symbol-text">,</span></div><div class="symbol-text">or others</div></button> <span class="a"><a href="/monetary#declaration">View supported symbols</a></span>
 		</li>
 		<li><a href="/color">Color</a>
+			<span class="a">(2 different value types)</span>
 			<ul>
-				<li> SRGB Color <button class="symbol" data-copy="#"><div class="symbol">#</div></button></li>
-				<li> Linear SRGB Color <button class="symbol" data-copy="="><div class="symbol">=</div></button></li>
-				<li> Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
-				<li> Linear Profiled Color <button class="symbol" data-copy="/"><div class="symbol">/</div></button> <span class="a">*Must include code</span></li>
+				<li><a href="/color/srgb">SRGB Color</a> <button class="symbol" data-copy="#"><div class="symbol">#</div><div class="symbol-text">or</div><div class="symbol">=</div></button></li>
+				<li>
+					<a href="/color/profiled">Profiled Color</a>
+					<button class="symbol" data-copy="/"><div class="symbol">/</div></button>
+					<span class="a">*Complex type declaration</span>
+				</li>
 			</ul>
 		</li>
 		<li><a href="/binary">Binary</a> <button class="symbol" data-copy="?"><div class="symbol">?</div></button></li>
@@ -166,8 +168,8 @@
 	</div><div class="h-wrapper" id="features"><h4 id="h-features" data-observe=""><span class="h-text"> Features</span></h4></div>
 	<ul>
 		<li><a href="/comments">Comments</a> <button class="symbol" data-copy="//"><div class="symbol">//</div></button></li>
-		<li><a href="/features#skip">Line Skips</a></li>
 		<li><a href="/escape">Escape Sequences</a> <button class="symbol" data-copy="\"><div class="symbol">\</div></button></li>
+		<li><a href="/tags">Tags</a> <button class="symbol" data-copy=";"><div class="symbol">;</div></button></li>
 	</ul>
 	</div>
 	<a class="site-icon site-home" href="https://lxon.lebbex.com/"><img alt="Home" src="/ressources/home.png"></a>

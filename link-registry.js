@@ -839,6 +839,22 @@ window.linkReg = {
             case "features":
                 if (len == 1) return "/features";
                 switch (split[1]) {
+                    case "tag":
+                    case "tags":
+                        if (len == 2) return "/tags";
+                        switch (split[2]) {
+                            case "why":
+                            case "just":
+                            case "justification":
+                                return "/tags/#why";
+                            case "syn":
+                            case "syntax":
+                                return "/tags/#syntax";
+                            case "use":
+                            case "usage":
+                                return "/tags/#usage"
+                            default: return [split[2]];
+                        }
                     case "com":
                     case "coms":
                     case "comm":
@@ -851,8 +867,10 @@ window.linkReg = {
                             case "just":
                             case "justification":
                                 return "/comments/#why";
+                            case "syn":
                             case "syntax":
                                 return "/comments/#syntax";
+                            case "use":
                             case "usage":
                                 return "/comments/#usage"
                             default: return [split[2]];
@@ -872,6 +890,7 @@ window.linkReg = {
                             case "just":
                             case "justification":
                                 return "/escape/#why";
+                            case "syn":
                             case "syntax":
                                 return "/escape/#syntax";
                             case "char":
@@ -883,6 +902,7 @@ window.linkReg = {
                             case "environment":
                             case "environments":
                                 return "/escape/#environments";
+                            case "use":
                             case "usage":
                                 return "/escape/#usage"
                             default: return [split[2]];

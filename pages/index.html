@@ -91,8 +91,8 @@
 	</p>
 	<h1 id="supported"> Supported Types & Features </h1>
 	<p>
-		LXON™ supports 4 container types, 8 key types, 12 value types (excluding containers),
-		and 2 main features, along with infinite color and currency types.
+		LXON™ supports 5 container types, 8 key types, 11 value types (excluding containers),
+		and 3 main features, along with infinite color and currency types.
 		Any and all data can be represented through LXON,
 		and is made easy and unambiguous through the supported types.
 	</p>
@@ -114,11 +114,10 @@
 		<li>!! keys.mon ! Monetary ! <dfn>mon</dfn> <span class="a">!! vals.mon.dec ! View supported symbols !</span>
 		</li>
 		<li>!! keys.col ! Color !
+			<span class="a">(2 different key types)</span>
 			<ul>
-				<li> SRGB Color <dfn>#</dfn></li>
-				<li> Linear SRGB Color <dfn>=</dfn></li>
-				<li> Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
-				<li> Linear Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+				<li> SRGB Color <dfn># or =</dfn></li>
+				<li> Profiled Color <dfn>/</dfn> <span class="a">*Complex type declaration</span></li>
 			</ul>
 		</li>
 	</ul>
@@ -139,11 +138,14 @@
 		<li>!! vals.mon ! Monetary ! <dfn>mon</dfn> <span class="a">!! vals.mon.dec ! View supported symbols !</span>
 		</li>
 		<li>!! vals.col ! Color !
+			<span class="a">(2 different value types)</span>
 			<ul>
-				<li> SRGB Color <dfn>#</dfn></li>
-				<li> Linear SRGB Color <dfn>=</dfn></li>
-				<li> Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
-				<li> Linear Profiled Color <dfn>/</dfn> <span class="a">*Must include code</span></li>
+				<li>!! vals.col.spaces.srgb ! SRGB Color ! <dfn># or =</dfn></li>
+				<li>
+					!! vals.col.spaces.profile ! Profiled Color !
+					<dfn>/</dfn>
+					<span class="a">*Complex type declaration</span>
+				</li>
 			</ul>
 		</li>
 		<li>!! vals.bin ! Binary ! <dfn>?</dfn></li>
@@ -157,8 +159,8 @@
 	<h3 id="features"> Features</h3>
 	<ul>
 		<li>!! other.comments ! Comments ! <dfn>//</dfn></li>
-		<li>!! feat.skip ! Line Skips !</li>
 		<li>!! other.escape ! Escape Sequences ! <dfn>\</dfn></li>
+		<li>!! feat.tags ! Tags ! <dfn>;</dfn></li>
 	</ul>
 </body>
 

@@ -8,13 +8,25 @@ window.navTree.Features = {
 	_tab: "Features",
 	_max: "Features",
 	_min: "Feat",
+	Tags: [
+		{
+			_url: "/tags",
+			_nav: "Tags",
+			_tab: "Tags",
+			_max: "Tags",
+			_min: "Tag"
+		},
+		["Justification", "why"],
+		["Syntax", "syntax"],
+		["Usage", "usage"]
+	],
 	Comments: [
 		{
 			_url: "/comments",
 			_nav: "Comments",
 			_tab: "Comments",
 			_max: "Comments",
-			_min: "Comments"
+			_min: "Comment"
 		},
 		["Justification", "why"],
 		["Syntax", "syntax"],
